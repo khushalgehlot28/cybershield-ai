@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="CyberShield AI — Security Operations Dashboard">
+  <rect width="1200" height="630" fill="#0a0a0a"/>
+  <rect x="0" y="0" width="14" height="630" fill="#e50914"/>
+  <g fill="none" stroke="#e50914" stroke-width="10" stroke-linejoin="round">
+    <path d="M150 110 L250 150 V270 C250 350 205 405 150 440 C95 405 50 350 50 270 V150 Z" transform="translate(60,40)"/>
+    <path d="M120 260 L185 325 L290 200" transform="translate(60,40)" stroke="#ffffff"/>
+  </g>
+  <text x="430" y="250" font-family="Inter, Arial, sans-serif" font-size="92" font-weight="800" fill="#ffffff">CyberShield <tspan fill="#e50914">AI</tspan></text>
+  <text x="434" y="320" font-family="Inter, Arial, sans-serif" font-size="40" fill="#d4d4d4">Security Operations Dashboard</text>
+  <text x="434" y="385" font-family="Inter, Arial, sans-serif" font-size="28" fill="#a3a3a3">A defensive-security mini SOC · simulated sample data</text>
+  <rect x="434" y="430" width="300" height="8" fill="#e50914"/>
+  <text x="434" y="500" font-family="Inter, Arial, sans-serif" font-size="26" fill="#ffffff">Built in public · 30-day GitHub streak</text>
+</svg>

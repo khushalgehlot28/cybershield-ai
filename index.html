@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CyberShield AI — Security Operations Dashboard</title>
+  <meta name="description" content="A defensive-security mini SOC dashboard built in public over a 30-day GitHub streak. All data shown is simulated sample data." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">🛡</span>
+      <div>
+        <h1>CyberShield <span>AI</span></h1>
+        <p>Security Operations Dashboard</p>
+      </div>
+    </div>
+    <p class="day-badge">Day 1 / 30 · built in public</p>
+  </header>
+
+  <p class="notice" id="data-notice" role="note"></p>
+
+  <main class="layout">
+    <section aria-labelledby="kpi-heading">
+      <h2 id="kpi-heading">Today at a glance <small>(simulated)</small></h2>
+      <div class="kpis" id="kpis"></div>
+    </section>
+
+    <section class="panel" aria-labelledby="feed-heading">
+      <h2 id="feed-heading">Sample security events</h2>
+      <p class="panel-note">Static sample rows on Day 1 — the streaming simulated threat feed arrives on Day 3.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Event</th><th>Time</th><th>Type</th><th>Severity</th><th>Source (doc IP)</th><th>Status</th></tr>
+          </thead>
+          <tbody id="events"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="roadmap-heading">
+      <h2 id="roadmap-heading">30-day build roadmap</h2>
+      <ol class="roadmap">
+        <li class="done"><strong>Days 1–6:</strong> dashboard skeleton, SOC layout, simulated threat feed, charts, log analyser, detectors</li>
+        <li><strong>Days 7–14:</strong> deploy v1, suspicious-IP risk table, password &amp; phishing-URL checkers, incidents</li>
+        <li><strong>Days 15–21:</strong> risk engine, alert rules, search/export, tests, accessibility, deploy v3</li>
+        <li><strong>Days 22–30:</strong> screenshots, CI, hardening, portfolio + launch, final v1.0 release</li>
+      </ol>
+      <p class="panel-note">Defensive security only. No real attacks, no real logs, no secrets — sample sources use reserved documentation IP ranges.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>CyberShield AI by Khushal Gehlot · frontend + defensive-security learning project · simulated data throughout</p>
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+# CyberShield AI — Security Operations Dashboard
+
+![CyberShield AI cover](assets/cover.svg)
+
+A defensive-security **mini SOC (Security Operations Centre) dashboard**, built in public
+over a 30-day GitHub streak (20 Dec 2026 – 18 Jan 2027), one meaningful commit a day.
+
+> **Honest data note:** everything shown is **simulated sample data** for learning.
+> There are no real attacks, no real logs, and no real network traffic. Sample source
+> addresses use reserved documentation IP ranges (`192.0.2.0/24`, `198.51.100.0/24`,
+> `203.0.113.0/24`). This is a defensive-security project only.
+
+## What it is
+
+A frontend dashboard that practises how a SOC analyst's screen works: security events,
+severities, suspicious sources, risk scoring, log analysis, and incident workflow —
+with the logic written fresh and explained as it grows, day by day.
+
+## Day 1 (today)
+
+- Repository, README, and brand cover
+- Dashboard skeleton: brand header (white/black/`#e50914`, Jakarta + Inter),
+  simulated-data notice, KPI cards, sample event table, and the 30-day roadmap
+- Sample-data module (`js/data.js`) with a severity-weighted demo risk score
+- Tests proving the sample data is labelled simulated and uses documentation IPs only
+
+## 30-day roadmap
+
+| Days | Focus |
+| --- | --- |
+| 1–6 | Skeleton, SOC layout, simulated threat feed, charts, log analyser, detectors (brute force, port scan, 404 probing) |
+| 7–14 | Deploy v1, suspicious-IP risk table, password & phishing-URL checkers, header-scanner demo, incidents |
+| 15–21 | Risk engine, alert rules, search/export, tests, accessibility, performance, deploy v3 |
+| 22–30 | Screenshots, CI, security hardening, portfolio launch, final v1.0 release |
+
+## Run it locally
+
+No build step and no dependencies — it is plain HTML, CSS, and JavaScript modules.
+
+```bash
+# from this folder, serve it with any static server, e.g.
+python3 -m http.server 8000
+# then open http://localhost:8000
+```
+
+Opening `index.html` directly also works in most browsers, but a local server is
+recommended because the page uses JavaScript modules.
+
+## Run the tests
+
+```bash
+node --test "tests/*.test.mjs"
+```
+
+## Tech
+
+HTML5 · CSS3 · JavaScript (ES modules) · Node's built-in test runner
+
+## Author
+
+**Khushal Gehlot** — MCA student and frontend developer building towards
+frontend / full-stack / security-aware software roles.
+GitHub: [github.com/khushalgehlot28](https://github.com/khushalgehlot28)
+
+## Licence
+
+MIT — see [LICENSE](LICENSE).
