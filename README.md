@@ -16,7 +16,22 @@ A frontend dashboard that practises how a SOC analyst's screen works: security e
 severities, suspicious sources, risk scoring, log analysis, and incident workflow —
 with the logic written fresh and explained as it grows, day by day.
 
-## Day 1 (today)
+## Progress
+
+### Day 2 — SOC layout
+
+- Sidebar navigation (Overview, Severity mix, Threat feed, Threat charts,
+  Log analyser, Detectors, Incidents, Roadmap) — sections that are not built
+  yet carry an honest “Day N” badge instead of linking to a fake page
+- Richer KPI cards with hints, derived from the sample events by `kpiCards()`
+- Dark SOC panels: severity-mix bars (count + percent per severity) and a
+  demo system-health panel that labels unbuilt systems as “Not built yet”
+- Responsive shell: the sidebar collapses to a top bar on small screens,
+  plus a skip link and visible focus states
+- Layout logic in `js/data.js` (`NAV_ITEMS`, `severityBreakdown`, `kpiCards`)
+  covered by `tests/layout.test.mjs`
+
+### Day 1 — Skeleton
 
 - Repository, README, and brand cover
 - Dashboard skeleton: brand header (white/black/`#e50914`, Jakarta + Inter),

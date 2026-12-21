@@ -28,3 +28,50 @@ export function summariseEvents(events) {
   );
   return { total: events.length, open, bySeverity, riskScore };
 }
+
+// --- Day 2: SOC layout data (still simulated / structural only) ---
+
+// Sidebar sections. `day` is the streak day the section becomes real;
+// until then the nav shows an honest "Day N" badge instead of pretending.
+export const NAV_ITEMS = [
+  { id: "overview", label: "Overview", href: "#main", day: 1 },
+  { id: "severity", label: "Severity mix", href: "#severity", day: 2 },
+  { id: "events", label: "Threat feed", href: "#events-panel", day: 3 },
+  { id: "charts", label: "Threat charts", href: "#roadmap", day: 4 },
+  { id: "logs", label: "Log analyser", href: "#roadmap", day: 5 },
+  { id: "detectors", label: "Detectors", href: "#roadmap", day: 6 },
+  { id: "incidents", label: "Incidents", href: "#roadmap", day: 12 },
+  { id: "roadmap", label: "30-day roadmap", href: "#roadmap", day: 1 },
+];
+
+export const CURRENT_DAY = 2;
+
+// Invented demo health values for the dark status panel — not real systems.
+export const demoHealth = [
+  { name: "Event ingestion (simulated)", state: "Nominal", tone: "green" },
+  { name: "Detector engine (planned Day 6)", state: "Not built yet", tone: "amber" },
+  { name: "Alert rules (planned Day 16)", state: "Not built yet", tone: "amber" },
+  { name: "Sample data store", state: "5 rows loaded", tone: "green" },
+];
+
+// Percentage share per severity, highest first, safe on empty input.
+export function severityBreakdown(events) {
+  const { bySeverity, total } = summariseEvents(events);
+  return ["critical", "high", "medium", "low"].map((severity) => ({
+    severity,
+    count: bySeverity[severity],
+    percent: total === 0 ? 0 : Math.round((bySeverity[severity] / total) * 100),
+  }));
+}
+
+// KPI card models for the overview row, derived from the sample summary.
+export function kpiCards(events) {
+  const summary = summariseEvents(events);
+  const urgent = summary.bySeverity.critical + summary.bySeverity.high;
+  return [
+    { value: summary.total, label: "Sample events today", hint: "All simulated" },
+    { value: summary.open, label: "Open / being watched", hint: `${summary.total - summary.open} closed` },
+    { value: urgent, label: "High + critical", hint: urgent > 0 ? "Needs analyst eyes first" : "Nothing urgent" },
+    { value: summary.riskScore, label: "Demo risk score", hint: "Severity-weighted" },
+  ];
+}

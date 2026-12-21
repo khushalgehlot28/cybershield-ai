@@ -11,53 +11,95 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <header class="topbar">
-    <div class="brand">
-      <span class="brand-mark" aria-hidden="true">🛡</span>
-      <div>
-        <h1>CyberShield <span>AI</span></h1>
-        <p>Security Operations Dashboard</p>
+  <a class="skip-link" href="#main">Skip to dashboard</a>
+  <div class="shell">
+    <aside class="sidebar" aria-label="SOC navigation">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">🛡</span>
+        <div>
+          <p class="brand-name">CyberShield <span>AI</span></p>
+          <p class="brand-sub">Security Operations</p>
+        </div>
       </div>
+
+      <p class="day-badge">Day 2 / 30 · built in public</p>
+
+      <nav aria-label="Dashboard sections">
+        <ul class="nav" id="nav"></ul>
+      </nav>
+
+      <div class="sidebar-card">
+        <h2>Analyst shift</h2>
+        <p><span class="dot dot-green" aria-hidden="true"></span> Simulated SOC · on watch</p>
+        <p class="muted">Sample shift only — no real systems are being monitored.</p>
+      </div>
+
+      <p class="sidebar-foot">Defensive security only.<br />No real attacks or secrets.</p>
+    </aside>
+
+    <div class="content">
+      <header class="topbar">
+        <div>
+          <h1>Overview</h1>
+          <p>Today at a glance <span class="muted">(simulated)</span></p>
+        </div>
+        <p class="status-pill"><span class="dot dot-green" aria-hidden="true"></span> Demo systems nominal</p>
+      </header>
+
+      <p class="notice" id="data-notice" role="note"></p>
+
+      <main class="layout" id="main">
+        <section aria-labelledby="kpi-heading">
+          <h2 id="kpi-heading" class="sr-only">Key indicators</h2>
+          <div class="kpis" id="kpis"></div>
+        </section>
+
+        <div class="panel-grid">
+          <section class="panel" id="severity" aria-labelledby="severity-heading">
+            <h2 id="severity-heading">Severity mix</h2>
+            <p class="panel-note">Share of today’s simulated sample events.</p>
+            <div id="severity-bars"></div>
+          </section>
+
+          <section class="panel" id="health" aria-labelledby="health-heading">
+            <h2 id="health-heading">Demo system health</h2>
+            <p class="panel-note">Invented status values for layout practice.</p>
+            <ul class="health-list" id="health-list"></ul>
+          </section>
+        </div>
+
+        <section class="panel" id="events-panel" aria-labelledby="feed-heading">
+          <h2 id="feed-heading">Sample security events</h2>
+          <p class="panel-note">Static sample rows for now — the streaming simulated threat feed arrives on Day 3.</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Event</th><th>Time</th><th>Type</th><th>Severity</th><th>Source (doc IP)</th><th>Status</th></tr>
+              </thead>
+              <tbody id="events"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="panel" id="roadmap" aria-labelledby="roadmap-heading">
+          <h2 id="roadmap-heading">30-day build roadmap</h2>
+          <ol class="roadmap">
+            <li class="done"><strong>Day 1:</strong> repo, README, brand cover, dashboard skeleton ✓</li>
+            <li class="current"><strong>Day 2:</strong> SOC layout — sidebar, KPI cards, dark panels</li>
+            <li><strong>Days 3–6:</strong> simulated threat feed, charts, log analyser, detectors</li>
+            <li><strong>Days 7–14:</strong> deploy v1, suspicious-IP risk table, password &amp; phishing-URL checkers, incidents</li>
+            <li><strong>Days 15–21:</strong> risk engine, alert rules, search/export, tests, accessibility, deploy v3</li>
+            <li><strong>Days 22–30:</strong> screenshots, CI, hardening, portfolio + launch, final v1.0 release</li>
+          </ol>
+          <p class="panel-note">Sample sources use reserved documentation IP ranges.</p>
+        </section>
+      </main>
+
+      <footer>
+        <p>CyberShield AI by Khushal Gehlot · frontend + defensive-security learning project · simulated data throughout</p>
+      </footer>
     </div>
-    <p class="day-badge">Day 1 / 30 · built in public</p>
-  </header>
-
-  <p class="notice" id="data-notice" role="note"></p>
-
-  <main class="layout">
-    <section aria-labelledby="kpi-heading">
-      <h2 id="kpi-heading">Today at a glance <small>(simulated)</small></h2>
-      <div class="kpis" id="kpis"></div>
-    </section>
-
-    <section class="panel" aria-labelledby="feed-heading">
-      <h2 id="feed-heading">Sample security events</h2>
-      <p class="panel-note">Static sample rows on Day 1 — the streaming simulated threat feed arrives on Day 3.</p>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr><th>Event</th><th>Time</th><th>Type</th><th>Severity</th><th>Source (doc IP)</th><th>Status</th></tr>
-          </thead>
-          <tbody id="events"></tbody>
-        </table>
-      </div>
-    </section>
-
-    <section class="panel" aria-labelledby="roadmap-heading">
-      <h2 id="roadmap-heading">30-day build roadmap</h2>
-      <ol class="roadmap">
-        <li class="done"><strong>Days 1–6:</strong> dashboard skeleton, SOC layout, simulated threat feed, charts, log analyser, detectors</li>
-        <li><strong>Days 7–14:</strong> deploy v1, suspicious-IP risk table, password &amp; phishing-URL checkers, incidents</li>
-        <li><strong>Days 15–21:</strong> risk engine, alert rules, search/export, tests, accessibility, deploy v3</li>
-        <li><strong>Days 22–30:</strong> screenshots, CI, hardening, portfolio + launch, final v1.0 release</li>
-      </ol>
-      <p class="panel-note">Defensive security only. No real attacks, no real logs, no secrets — sample sources use reserved documentation IP ranges.</p>
-    </section>
-  </main>
-
-  <footer>
-    <p>CyberShield AI by Khushal Gehlot · frontend + defensive-security learning project · simulated data throughout</p>
-  </footer>
+  </div>
 
   <script type="module" src="js/app.js"></script>
 </body>

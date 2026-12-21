@@ -1,0 +1,49 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import {
+  CURRENT_DAY,
+  NAV_ITEMS,
+  demoHealth,
+  kpiCards,
+  sampleEvents,
+  severityBreakdown,
+} from "../js/data.js";
+
+test("Day 2 sidebar lists SOC sections with honest future-day badges", () => {
+  assert.equal(CURRENT_DAY, 2);
+  const labels = NAV_ITEMS.map((item) => item.label);
+  for (const expected of ["Overview", "Threat feed", "Log analyser", "Detectors", "Incidents"]) {
+    assert.ok(labels.includes(expected), `missing nav item: ${expected}`);
+  }
+  // Sections not built yet must declare a future day, never pretend to exist.
+  const feed = NAV_ITEMS.find((item) => item.id === "events");
+  assert.equal(feed.day, 3);
+  for (const item of NAV_ITEMS) {
+    assert.match(item.href, /^#/);
+    assert.ok(Number.isInteger(item.day) && item.day >= 1 && item.day <= 30);
+  }
+});
+
+test("severityBreakdown returns ordered counts and percents", () => {
+  assert.deepEqual(severityBreakdown(sampleEvents), [
+    { severity: "critical", count: 1, percent: 20 },
+    { severity: "high", count: 1, percent: 20 },
+    { severity: "medium", count: 2, percent: 40 },
+    { severity: "low", count: 1, percent: 20 },
+  ]);
+  assert.ok(severityBreakdown([]).every((row) => row.count === 0 && row.percent === 0));
+});
+
+test("kpiCards derives the four overview cards from sample events", () => {
+  const cards = kpiCards(sampleEvents);
+  assert.equal(cards.length, 4);
+  assert.deepEqual(cards.map((card) => card.value), [5, 4, 2, 23]);
+  assert.match(cards[0].hint, /simulated/i);
+});
+
+test("demo health panel labels unbuilt systems honestly", () => {
+  assert.ok(demoHealth.length >= 3);
+  const unbuilt = demoHealth.filter((item) => item.state === "Not built yet");
+  assert.ok(unbuilt.length >= 1);
+  for (const item of demoHealth) assert.ok(["green", "amber", "red"].includes(item.tone));
+});
