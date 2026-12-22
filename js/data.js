@@ -44,14 +44,14 @@ export const NAV_ITEMS = [
   { id: "roadmap", label: "30-day roadmap", href: "#roadmap", day: 1 },
 ];
 
-export const CURRENT_DAY = 2;
+export const CURRENT_DAY = 3;
 
 // Invented demo health values for the dark status panel — not real systems.
 export const demoHealth = [
-  { name: "Event ingestion (simulated)", state: "Nominal", tone: "green" },
+  { name: "Event ingestion (simulated)", state: "Streaming", tone: "green" },
   { name: "Detector engine (planned Day 6)", state: "Not built yet", tone: "amber" },
   { name: "Alert rules (planned Day 16)", state: "Not built yet", tone: "amber" },
-  { name: "Sample data store", state: "5 rows loaded", tone: "green" },
+  { name: "Sample data store", state: "Live feed capped at 14", tone: "green" },
 ];
 
 // Percentage share per severity, highest first, safe on empty input.

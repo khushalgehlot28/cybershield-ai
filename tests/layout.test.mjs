@@ -9,8 +9,8 @@ import {
   severityBreakdown,
 } from "../js/data.js";
 
-test("Day 2 sidebar lists SOC sections with honest future-day badges", () => {
-  assert.equal(CURRENT_DAY, 2);
+test("Day 3 sidebar lists SOC sections with honest future-day badges", () => {
+  assert.equal(CURRENT_DAY, 3);
   const labels = NAV_ITEMS.map((item) => item.label);
   for (const expected of ["Overview", "Threat feed", "Log analyser", "Detectors", "Incidents"]) {
     assert.ok(labels.includes(expected), `missing nav item: ${expected}`);

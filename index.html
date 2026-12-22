@@ -22,7 +22,7 @@
         </div>
       </div>
 
-      <p class="day-badge">Day 2 / 30 · built in public</p>
+      <p class="day-badge">Day 3 / 30 · built in public</p>
 
       <nav aria-label="Dashboard sections">
         <ul class="nav" id="nav"></ul>
@@ -69,8 +69,17 @@
         </div>
 
         <section class="panel" id="events-panel" aria-labelledby="feed-heading">
-          <h2 id="feed-heading">Sample security events</h2>
-          <p class="panel-note">Static sample rows for now — the streaming simulated threat feed arrives on Day 3.</p>
+          <div class="feed-head">
+            <div>
+              <h2 id="feed-heading"><span class="live-dot" id="live-dot" aria-hidden="true"></span>Live simulated threat feed</h2>
+              <p class="panel-note">New invented events stream in every few seconds — simulated in your browser, no real traffic. <span id="feed-count"></span></p>
+            </div>
+            <div class="feed-controls">
+              <button type="button" id="feed-toggle" aria-pressed="false">Pause feed</button>
+              <button type="button" id="feed-clear">Clear</button>
+            </div>
+          </div>
+          <p class="sr-only" id="feed-status" role="status"></p>
           <div class="table-wrap">
             <table>
               <thead>
@@ -85,8 +94,9 @@
           <h2 id="roadmap-heading">30-day build roadmap</h2>
           <ol class="roadmap">
             <li class="done"><strong>Day 1:</strong> repo, README, brand cover, dashboard skeleton ✓</li>
-            <li class="current"><strong>Day 2:</strong> SOC layout — sidebar, KPI cards, dark panels</li>
-            <li><strong>Days 3–6:</strong> simulated threat feed, charts, log analyser, detectors</li>
+            <li class="done"><strong>Day 2:</strong> SOC layout — sidebar, KPI cards, dark panels ✓</li>
+            <li class="current"><strong>Day 3:</strong> simulated live threat feed (streaming events)</li>
+            <li><strong>Days 4–6:</strong> threat charts, log analyser, detectors</li>
             <li><strong>Days 7–14:</strong> deploy v1, suspicious-IP risk table, password &amp; phishing-URL checkers, incidents</li>
             <li><strong>Days 15–21:</strong> risk engine, alert rules, search/export, tests, accessibility, deploy v3</li>
             <li><strong>Days 22–30:</strong> screenshots, CI, hardening, portfolio + launch, final v1.0 release</li>

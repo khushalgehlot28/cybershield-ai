@@ -189,3 +189,31 @@ footer {
   .sidebar-card, .sidebar-foot { display: none; }
   .severity-row { grid-template-columns: 72px 1fr 56px; }
 }
+
+/* ---------- Day 3: live simulated threat feed ---------- */
+.feed-head { display: flex; flex-wrap: wrap; gap: 1rem; align-items: flex-start; justify-content: space-between; }
+.feed-head h2 { margin-bottom: 0.35rem; }
+.live-dot {
+  display: inline-block; width: 0.65rem; height: 0.65rem; border-radius: 50%;
+  background: var(--red); margin-right: 0.55rem; vertical-align: baseline;
+  animation: live-pulse 1.6s ease-in-out infinite;
+}
+.live-dot.paused { background: var(--amber); animation: none; }
+@keyframes live-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+.feed-controls { display: flex; gap: 0.5rem; }
+.feed-controls button {
+  font: inherit; font-weight: 600; cursor: pointer;
+  padding: 0.5rem 0.95rem; border-radius: 999px;
+  background: var(--panel-2); color: var(--text); border: 1px solid var(--line);
+}
+.feed-controls button:hover { border-color: var(--red); }
+.feed-controls button:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+tr.feed-new { animation: feed-in 0.6s ease-out; }
+@keyframes feed-in { from { background: rgba(229, 9, 20, 0.28); } to { background: transparent; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .live-dot, tr.feed-new { animation: none; }
+  html { scroll-behavior: auto; }
+}

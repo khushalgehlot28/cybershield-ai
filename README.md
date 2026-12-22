@@ -18,6 +18,20 @@ with the logic written fresh and explained as it grows, day by day.
 
 ## Progress
 
+### Day 3 — Simulated live threat feed
+
+- Streaming feed: a new invented security event arrives every ~2.8 seconds,
+  newest first, capped at 14 rows so the tab never grows without bound
+- Pause/resume and clear controls; KPI cards and the severity mix update
+  live from the same event list
+- Honest by construction: events are generated in the browser from
+  defensive-detection templates (`js/feed.js`), use reserved documentation
+  IP ranges only, and are labelled simulated — no real traffic, no network
+  calls, nothing offensive
+- Seeded PRNG (`seededRandom`) makes the generator deterministic in tests;
+  `tests/feed.test.mjs` covers determinism, documentation-IP-only sources,
+  known severities, ordering and the cap
+
 ### Day 2 — SOC layout
 
 - Sidebar navigation (Overview, Severity mix, Threat feed, Threat charts,
