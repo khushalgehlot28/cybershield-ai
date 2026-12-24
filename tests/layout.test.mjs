@@ -9,8 +9,8 @@ import {
   severityBreakdown,
 } from "../js/data.js";
 
-test("Day 4 sidebar lists SOC sections with honest future-day badges", () => {
-  assert.equal(CURRENT_DAY, 4);
+test("Day 5 sidebar lists SOC sections with honest future-day badges", () => {
+  assert.equal(CURRENT_DAY, 5);
   const labels = NAV_ITEMS.map((item) => item.label);
   for (const expected of ["Overview", "Threat feed", "Log analyser", "Detectors", "Incidents"]) {
     assert.ok(labels.includes(expected), `missing nav item: ${expected}`);
@@ -21,6 +21,9 @@ test("Day 4 sidebar lists SOC sections with honest future-day badges", () => {
   const charts = NAV_ITEMS.find((item) => item.id === "charts");
   assert.equal(charts.day, 4);
   assert.equal(charts.href, "#charts");
+  const logs = NAV_ITEMS.find((item) => item.id === "logs");
+  assert.equal(logs.day, 5);
+  assert.equal(logs.href, "#logs");
   for (const item of NAV_ITEMS) {
     assert.match(item.href, /^#/);
     assert.ok(Number.isInteger(item.day) && item.day >= 1 && item.day <= 30);

@@ -257,3 +257,17 @@ tr.feed-new { animation: feed-in 0.6s ease-out; }
 @media (prefers-reduced-motion: reduce) {
   .type-row .bar > span, .donut-seg { transition: none; }
 }
+
+/* ---------- Day 5: log analyser ---------- */
+.logs-input {
+  width: 100%; margin-top: 0.5rem; padding: 0.9rem 1rem;
+  background: var(--ink); color: var(--text);
+  border: 1px solid var(--line); border-radius: 10px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.82rem; line-height: 1.5; resize: vertical;
+}
+.logs-input:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.logs-summary { margin: 1rem 0; font-weight: 600; }
+.logs-summary .muted { font-weight: 500; }
+#logs td { vertical-align: top; }
+#logs td.event-cell { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.85rem; word-break: break-word; }

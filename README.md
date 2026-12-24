@@ -18,6 +18,25 @@ with the logic written fresh and explained as it grows, day by day.
 
 ## Progress
 
+### Day 5 — Log analyser
+
+- Paste log lines and parse them into events: Apache combined format
+  (`IP - - [time] "METHOD path HTTP/1.1" status … "user-agent"`) and
+  simple ISO-time lines (`2026-12-24T09:20:05Z WARN auth failed login ip=…`)
+- Defensive classification with a plain-English reason per line:
+  suspicious path probes (`/.env`, `/wp-login`, …), scanner user-agents,
+  auth failures (401/403), 404s, server errors, successes and redirects;
+  unrecognised lines are labelled "Unparsed", never silently dropped
+- Summary line (lines parsed, high-severity count, auth failures,
+  not-found, unparsed, busiest source) and a results table
+- Privacy/safety by design: parsing runs **locally in the browser** —
+  nothing is uploaded; input is capped at 500 lines and every pasted
+  value is HTML-escaped before rendering, so log markup cannot inject
+  script into the page. The preloaded sample is simulated with
+  documentation IPs only — do not paste real secrets
+- Pure logic in `js/logs.js` (`parseLogLine`, `parseLogs`,
+  `summariseLogs`, `escapeHtml`) covered by `tests/logs.test.mjs`
+
 ### Day 4 — Threat charts by type & severity
 
 - Events-by-type horizontal bars (busiest first), coloured by the most

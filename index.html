@@ -22,7 +22,7 @@
         </div>
       </div>
 
-      <p class="day-badge">Day 4 / 30 · built in public</p>
+      <p class="day-badge">Day 5 / 30 · built in public</p>
 
       <nav aria-label="Dashboard sections">
         <ul class="nav" id="nav"></ul>
@@ -109,14 +109,40 @@
           </div>
         </section>
 
+        <section class="panel" id="logs" aria-labelledby="logs-heading">
+          <div class="feed-head">
+            <div>
+              <h2 id="logs-heading">Log analyser</h2>
+              <p class="panel-note">Paste log lines (Apache combined or simple ISO-time) and parse them into events. Analysis runs locally in your browser — nothing is uploaded. Do not paste real secrets; the sample below is simulated with documentation IPs.</p>
+            </div>
+            <div class="feed-controls">
+              <button type="button" id="logs-sample">Load sample</button>
+              <button type="button" id="logs-clear">Clear</button>
+              <button type="button" id="logs-analyse">Analyse logs</button>
+            </div>
+          </div>
+          <label class="sr-only" for="logs-input">Log lines to analyse</label>
+          <textarea id="logs-input" class="logs-input" rows="9" spellcheck="false" placeholder="Paste log lines here…"></textarea>
+          <p class="logs-summary" id="logs-summary" role="status"></p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Line</th><th>Source</th><th>Event</th><th>Status</th><th>Category</th><th>Severity</th><th>Why flagged / note</th></tr>
+              </thead>
+              <tbody id="logs-results"></tbody>
+            </table>
+          </div>
+        </section>
+
         <section class="panel" id="roadmap" aria-labelledby="roadmap-heading">
           <h2 id="roadmap-heading">30-day build roadmap</h2>
           <ol class="roadmap">
             <li class="done"><strong>Day 1:</strong> repo, README, brand cover, dashboard skeleton ✓</li>
             <li class="done"><strong>Day 2:</strong> SOC layout — sidebar, KPI cards, dark panels ✓</li>
             <li class="done"><strong>Day 3:</strong> simulated live threat feed (streaming events) ✓</li>
-            <li class="current"><strong>Day 4:</strong> threat charts by type &amp; severity</li>
-            <li><strong>Days 5–6:</strong> log analyser, detectors</li>
+            <li class="done"><strong>Day 4:</strong> threat charts by type &amp; severity ✓</li>
+            <li class="current"><strong>Day 5:</strong> log analyser — paste logs, parse events</li>
+            <li><strong>Day 6:</strong> detectors (brute force, port scan, 404 probing)</li>
             <li><strong>Days 7–14:</strong> deploy v1, suspicious-IP risk table, password &amp; phishing-URL checkers, incidents</li>
             <li><strong>Days 15–21:</strong> risk engine, alert rules, search/export, tests, accessibility, deploy v3</li>
             <li><strong>Days 22–30:</strong> screenshots, CI, hardening, portfolio + launch, final v1.0 release</li>

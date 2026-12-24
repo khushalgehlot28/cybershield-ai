@@ -9,6 +9,7 @@ import {
 } from "./data.js";
 import { FEED_INTERVAL_MS, generateEvent, pushEvent, seededRandom } from "./feed.js";
 import { chartInsight, severityDonut, topSeverity, typeBreakdown } from "./charts.js";
+import { SAMPLE_LOG, escapeHtml, parseLogs, summariseLogs } from "./logs.js";
 
 document.querySelector("#data-notice").textContent = `⚠ ${DATA_NOTICE}`;
 
@@ -184,3 +185,57 @@ document.querySelector("#feed-clear").addEventListener("click", () => {
 
 render();
 setInterval(tick, FEED_INTERVAL_MS);
+
+// --- Day 5: log analyser ---
+// Pasted logs are parsed locally only. Every user-supplied value is
+// escaped before it reaches innerHTML, so a log line containing markup
+// is shown as text, never executed.
+const logsInput = document.querySelector("#logs-input");
+const logsSummary = document.querySelector("#logs-summary");
+const logsResults = document.querySelector("#logs-results");
+
+function analyseLogs() {
+  const result = parseLogs(logsInput.value);
+  const summary = summariseLogs(result.events);
+  if (!result.events.length) {
+    logsSummary.textContent = "No log lines yet — paste some lines or load the simulated sample.";
+    logsResults.innerHTML = `<tr><td colspan="7" class="muted">Nothing analysed yet.</td></tr>`;
+    return;
+  }
+  const top = summary.topIps.length
+    ? ` Busiest source: ${summary.topIps[0].ip} (${summary.topIps[0].count} lines).`
+    : "";
+  logsSummary.innerHTML =
+    `${summary.total} line${summary.total === 1 ? "" : "s"} parsed · ` +
+    `${summary.flagged} high-severity · ${summary.authFailures} auth failures · ` +
+    `${summary.notFound} not-found · ${result.unparsed} unparsed.` +
+    escapeHtml(top) +
+    (result.truncated ? ` <span class="muted">Input capped at ${result.maxLines} lines.</span>` : "");
+  logsResults.innerHTML = result.events
+    .map(
+      (event) => `<tr>
+        <td>${event.line}</td>
+        <td>${escapeHtml(event.ip)}</td>
+        <td class="event-cell">${escapeHtml(event.event)}</td>
+        <td>${event.status ?? "—"}</td>
+        <td>${escapeHtml(event.category)}</td>
+        <td class="severity severity-${event.severity}">${event.severity}</td>
+        <td>${escapeHtml(event.reason)}</td>
+      </tr>`,
+    )
+    .join("");
+}
+
+document.querySelector("#logs-analyse").addEventListener("click", analyseLogs);
+document.querySelector("#logs-sample").addEventListener("click", () => {
+  logsInput.value = SAMPLE_LOG;
+  analyseLogs();
+});
+document.querySelector("#logs-clear").addEventListener("click", () => {
+  logsInput.value = "";
+  analyseLogs();
+  logsInput.focus();
+});
+
+logsInput.value = SAMPLE_LOG;
+analyseLogs();
