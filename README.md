@@ -18,6 +18,19 @@ with the logic written fresh and explained as it grows, day by day.
 
 ## Progress
 
+### Day 4 — Threat charts by type & severity
+
+- Events-by-type horizontal bars (busiest first), coloured by the most
+  serious severity seen for that type, with count + percent labels
+- Events-by-severity SVG donut with legend and centre total — hand-rolled,
+  no chart library, so the page stays dependency-light
+- Charts read the same simulated event list as the Day 3 feed, so they
+  update live as events stream in; an “analyst note” line summarises the
+  busiest type and the high + critical share in plain English
+- Aggregation logic is pure and unit-tested in `js/charts.js`
+  (`typeBreakdown`, `severityDonut`, `chartInsight`) via
+  `tests/charts.test.mjs`; values are never conveyed by colour alone
+
 ### Day 3 — Simulated live threat feed
 
 - Streaming feed: a new invented security event arrives every ~2.8 seconds,

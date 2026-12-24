@@ -22,7 +22,7 @@
         </div>
       </div>
 
-      <p class="day-badge">Day 3 / 30 · built in public</p>
+      <p class="day-badge">Day 4 / 30 · built in public</p>
 
       <nav aria-label="Dashboard sections">
         <ul class="nav" id="nav"></ul>
@@ -68,6 +68,25 @@
           </section>
         </div>
 
+        <section class="panel" id="charts" aria-labelledby="charts-heading">
+          <h2 id="charts-heading">Threat charts</h2>
+          <p class="panel-note">Simulated events by type and severity — updates live as the feed streams. No chart library, just counted data.</p>
+          <div class="chart-grid">
+            <div>
+              <h3>Events by type</h3>
+              <div id="type-chart"></div>
+            </div>
+            <div>
+              <h3>Events by severity</h3>
+              <div class="donut-wrap">
+                <div id="severity-donut"></div>
+                <ul class="donut-legend" id="donut-legend"></ul>
+              </div>
+            </div>
+          </div>
+          <p class="chart-insight" id="chart-insight" role="note"></p>
+        </section>
+
         <section class="panel" id="events-panel" aria-labelledby="feed-heading">
           <div class="feed-head">
             <div>
@@ -95,8 +114,9 @@
           <ol class="roadmap">
             <li class="done"><strong>Day 1:</strong> repo, README, brand cover, dashboard skeleton ✓</li>
             <li class="done"><strong>Day 2:</strong> SOC layout — sidebar, KPI cards, dark panels ✓</li>
-            <li class="current"><strong>Day 3:</strong> simulated live threat feed (streaming events)</li>
-            <li><strong>Days 4–6:</strong> threat charts, log analyser, detectors</li>
+            <li class="done"><strong>Day 3:</strong> simulated live threat feed (streaming events) ✓</li>
+            <li class="current"><strong>Day 4:</strong> threat charts by type &amp; severity</li>
+            <li><strong>Days 5–6:</strong> log analyser, detectors</li>
             <li><strong>Days 7–14:</strong> deploy v1, suspicious-IP risk table, password &amp; phishing-URL checkers, incidents</li>
             <li><strong>Days 15–21:</strong> risk engine, alert rules, search/export, tests, accessibility, deploy v3</li>
             <li><strong>Days 22–30:</strong> screenshots, CI, hardening, portfolio + launch, final v1.0 release</li>

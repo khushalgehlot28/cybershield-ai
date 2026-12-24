@@ -8,6 +8,7 @@ import {
   severityBreakdown,
 } from "./data.js";
 import { FEED_INTERVAL_MS, generateEvent, pushEvent, seededRandom } from "./feed.js";
+import { chartInsight, severityDonut, topSeverity, typeBreakdown } from "./charts.js";
 
 document.querySelector("#data-notice").textContent = `⚠ ${DATA_NOTICE}`;
 
@@ -55,6 +56,65 @@ const countEl = document.querySelector("#feed-count");
 const statusEl = document.querySelector("#feed-status");
 const toggleBtn = document.querySelector("#feed-toggle");
 const liveDot = document.querySelector("#live-dot");
+const typeChartEl = document.querySelector("#type-chart");
+const donutEl = document.querySelector("#severity-donut");
+const legendEl = document.querySelector("#donut-legend");
+const insightEl = document.querySelector("#chart-insight");
+
+// --- Day 4: threat charts by type & severity ---
+// Hand-rolled bars + SVG donut (no chart library). Every value comes
+// from the same simulated event list as the feed, so the charts move
+// as events stream in. Text labels sit beside every visual value, so
+// nothing is conveyed by colour alone.
+function renderCharts() {
+  const rows = typeBreakdown(events);
+  typeChartEl.innerHTML = rows.length
+    ? rows
+        .map(
+          (row) => `<div class="type-row">
+            <span class="type-name">${row.type}</span>
+            <span class="bar" role="img" aria-label="${row.type}: ${row.count} events, ${row.percent} percent, highest severity ${row.topSeverity}">
+              <span class="bar-${row.topSeverity}" style="width:${row.barPercent}%"></span>
+            </span>
+            <span class="count">${row.count} · ${row.percent}%</span>
+          </div>`,
+        )
+        .join("")
+    : `<p class="muted">No simulated events yet — charts will appear as the feed streams.</p>`;
+
+  const segments = severityDonut(events);
+  const top = topSeverity(events);
+  const summary = segments
+    .filter((segment) => segment.count > 0)
+    .map((segment) => `${segment.severity} ${segment.count} (${segment.percent}%)`)
+    .join(", ");
+  donutEl.innerHTML = `<svg class="donut" viewBox="0 0 42 42" role="img" aria-label="Severity donut: ${summary || "no events"}">
+      <circle class="donut-track" cx="21" cy="21" r="15.915" pathLength="100"></circle>
+      ${segments
+        .filter((segment) => segment.dash > 0)
+        .map(
+          (segment) =>
+            `<circle class="donut-seg donut-${segment.severity}" cx="21" cy="21" r="15.915" pathLength="100" stroke-dasharray="${segment.dash} ${100 - segment.dash}" stroke-dashoffset="${segment.offset}"></circle>`,
+        )
+        .join("")}
+      <text class="donut-total" x="21" y="20.5" text-anchor="middle">${events.length}</text>
+      <text class="donut-caption" x="21" y="25" text-anchor="middle">${top ? `top: ${top}` : "simulated"}</text>
+    </svg>`;
+
+  legendEl.innerHTML = segments
+    .map(
+      (segment) => `<li>
+        <span><span class="dot dot-sev-${segment.severity}" aria-hidden="true"></span><span class="severity severity-${segment.severity}">${segment.severity}</span></span>
+        <span class="count">${segment.count} · ${segment.percent}%</span>
+      </li>`,
+    )
+    .join("");
+
+  const insight = chartInsight(events);
+  insightEl.textContent = insight
+    ? `Analyst note (simulated): “${insight.busiestType}” is the busiest type with ${insight.busiestCount} of ${insight.total} events (${insight.busiestPercent}%). High + critical make up ${insight.urgentPercent}% — triage those first.`
+    : "Analyst note: feed is empty, so there is nothing to chart yet.";
+}
 
 function render(newestId = null) {
   kpisEl.innerHTML = kpiCards(events)
@@ -95,6 +155,8 @@ function render(newestId = null) {
     : `<tr><td colspan="6" class="muted">Feed cleared — new simulated events will appear here.</td></tr>`;
 
   countEl.textContent = `Showing ${events.length} simulated event${events.length === 1 ? "" : "s"}.`;
+
+  renderCharts();
 }
 
 function tick() {

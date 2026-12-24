@@ -37,14 +37,14 @@ export const NAV_ITEMS = [
   { id: "overview", label: "Overview", href: "#main", day: 1 },
   { id: "severity", label: "Severity mix", href: "#severity", day: 2 },
   { id: "events", label: "Threat feed", href: "#events-panel", day: 3 },
-  { id: "charts", label: "Threat charts", href: "#roadmap", day: 4 },
+  { id: "charts", label: "Threat charts", href: "#charts", day: 4 },
   { id: "logs", label: "Log analyser", href: "#roadmap", day: 5 },
   { id: "detectors", label: "Detectors", href: "#roadmap", day: 6 },
   { id: "incidents", label: "Incidents", href: "#roadmap", day: 12 },
   { id: "roadmap", label: "30-day roadmap", href: "#roadmap", day: 1 },
 ];
 
-export const CURRENT_DAY = 3;
+export const CURRENT_DAY = 4;
 
 // Invented demo health values for the dark status panel — not real systems.
 export const demoHealth = [

@@ -217,3 +217,43 @@ tr.feed-new { animation: feed-in 0.6s ease-out; }
   .live-dot, tr.feed-new { animation: none; }
   html { scroll-behavior: auto; }
 }
+
+/* ---------- Day 4: threat charts by type & severity ---------- */
+.chart-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+.chart-grid h3 { margin: 0 0 0.85rem; font-size: 1rem; }
+
+.type-row { display: grid; grid-template-columns: minmax(130px, 1.2fr) 1fr 64px; gap: 0.75rem; align-items: center; margin: 0.7rem 0; }
+.type-row .type-name { font-weight: 500; }
+.type-row .count { color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; }
+.type-row .bar > span { transition: width 0.45s ease-out; }
+
+.donut-wrap { display: flex; flex-wrap: wrap; gap: 1.25rem; align-items: center; }
+.donut { width: 168px; height: 168px; flex: none; transform: rotate(-90deg); }
+.donut circle { fill: none; stroke-width: 5.5; }
+.donut-track { stroke: var(--panel-2); }
+.donut-seg { transition: stroke-dasharray 0.45s ease-out, stroke-dashoffset 0.45s ease-out; }
+.donut-critical, .donut-high { stroke: var(--red); }
+.donut-high { opacity: 0.62; }
+.donut-medium { stroke: var(--amber); }
+.donut-low { stroke: var(--green); }
+.donut text { transform: rotate(90deg); transform-origin: 21px 21px; fill: var(--text); font-family: "Plus Jakarta Sans", sans-serif; }
+.donut-total { font-size: 8px; font-weight: 800; }
+.donut-caption { font-size: 2.9px; fill: var(--muted); text-transform: capitalize; }
+
+.donut-legend { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; min-width: 170px; flex: 1; }
+.donut-legend li { display: flex; justify-content: space-between; gap: 1rem; }
+.donut-legend .count { color: var(--muted); font-variant-numeric: tabular-nums; }
+.dot-sev-critical, .dot-sev-high { background: var(--red); }
+.dot-sev-high { opacity: 0.62; }
+.dot-sev-medium { background: var(--amber); }
+.dot-sev-low { background: var(--green); }
+
+.chart-insight {
+  margin: 1.25rem 0 0; padding: 0.85rem 1rem;
+  background: var(--panel-2); border: 1px solid var(--line);
+  border-left: 4px solid var(--red); border-radius: 10px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .type-row .bar > span, .donut-seg { transition: none; }
+}
