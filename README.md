@@ -18,6 +18,27 @@ with the logic written fresh and explained as it grows, day by day.
 
 ## Progress
 
+### Day 6 — Detectors (brute force, port scan, 404 probing)
+
+- Three defensive counting rules over events that already exist —
+  nothing probes or scans a real system:
+  - **Brute force:** ≥ 5 auth failures from one source
+  - **Port scan:** ≥ 6 *distinct* ports touched by one source
+    (repeat visits to one port do not count)
+  - **404 probing:** ≥ 5 *distinct* missing paths from one source
+    (the same missing file repeatedly does not count)
+- Each alert shows source, evidence count vs threshold, the distinct
+  values seen (ports / paths), a severity that escalates the further
+  past the threshold the evidence goes, and an analyst next step
+- Runs on a simulated sample by default (documentation IPs, benign
+  traffic included so the quiet case is visible) or, with one click,
+  on whatever is in the Day 5 log analyser — the same parsed events,
+  the same rules
+- Pure logic in `js/detectors.js` (`detectBruteForce`, `detectPortScan`,
+  `detectNotFoundProbing`, `runDetectors`, `summariseDetectors`)
+  covered by `tests/detectors.test.mjs`, including threshold-boundary
+  and distinct-vs-repeat cases
+
 ### Day 5 — Log analyser
 
 - Paste log lines and parse them into events: Apache combined format

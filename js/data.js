@@ -39,18 +39,18 @@ export const NAV_ITEMS = [
   { id: "events", label: "Threat feed", href: "#events-panel", day: 3 },
   { id: "charts", label: "Threat charts", href: "#charts", day: 4 },
   { id: "logs", label: "Log analyser", href: "#logs", day: 5 },
-  { id: "detectors", label: "Detectors", href: "#roadmap", day: 6 },
+  { id: "detectors", label: "Detectors", href: "#detectors", day: 6 },
   { id: "incidents", label: "Incidents", href: "#roadmap", day: 12 },
   { id: "roadmap", label: "30-day roadmap", href: "#roadmap", day: 1 },
 ];
 
-export const CURRENT_DAY = 5;
+export const CURRENT_DAY = 6;
 
 // Invented demo health values for the dark status panel — not real systems.
 export const demoHealth = [
   { name: "Event ingestion (simulated)", state: "Streaming", tone: "green" },
   { name: "Log analyser (Day 5)", state: "Local-only parsing", tone: "green" },
-  { name: "Detector engine (planned Day 6)", state: "Not built yet", tone: "amber" },
+  { name: "Detector engine (Day 6)", state: "3 rules live", tone: "green" },
   { name: "Alert rules (planned Day 16)", state: "Not built yet", tone: "amber" },
   { name: "Sample data store", state: "Live feed capped at 14", tone: "green" },
 ];

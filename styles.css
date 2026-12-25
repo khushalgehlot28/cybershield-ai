@@ -271,3 +271,24 @@ tr.feed-new { animation: feed-in 0.6s ease-out; }
 .logs-summary .muted { font-weight: 500; }
 #logs td { vertical-align: top; }
 #logs td.event-cell { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.85rem; word-break: break-word; }
+
+/* ---------- Day 6: detectors ---------- */
+.detector-rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin-top: 0.5rem; }
+.detector-rule {
+  background: var(--panel-2); border: 1px solid var(--line);
+  border-top: 4px solid var(--red); border-radius: 12px; padding: 1rem 1.1rem;
+}
+.detector-rule h3 { margin: 0 0 0.4rem; font-size: 1rem; }
+.detector-rule p { margin: 0.35rem 0; color: var(--muted); }
+.detector-threshold { color: var(--text) !important; font-weight: 700; }
+
+.detector-alert {
+  background: var(--ink); border: 1px solid var(--line);
+  border-left: 5px solid var(--amber); border-radius: 12px;
+  padding: 1rem 1.1rem; margin-top: 0.85rem;
+}
+.detector-alert-high, .detector-alert-critical { border-left-color: var(--red); }
+.detector-alert-head { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: baseline; justify-content: space-between; }
+.detector-alert h3 { margin: 0; font-size: 1.02rem; }
+.detector-alert p { margin: 0.4rem 0; }
+.detector-values { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.85rem; word-break: break-word; }

@@ -10,6 +10,12 @@ import {
 import { FEED_INTERVAL_MS, generateEvent, pushEvent, seededRandom } from "./feed.js";
 import { chartInsight, severityDonut, topSeverity, typeBreakdown } from "./charts.js";
 import { SAMPLE_LOG, escapeHtml, parseLogs, summariseLogs } from "./logs.js";
+import {
+  DETECTOR_RULES,
+  SAMPLE_DETECTOR_EVENTS,
+  runDetectors,
+  summariseDetectors,
+} from "./detectors.js";
 
 document.querySelector("#data-notice").textContent = `⚠ ${DATA_NOTICE}`;
 
@@ -239,3 +245,51 @@ document.querySelector("#logs-clear").addEventListener("click", () => {
 
 logsInput.value = SAMPLE_LOG;
 analyseLogs();
+
+// --- Day 6: detectors (brute force, port scan, 404 probing) ---
+// Counting rules over existing events only. Default input is the
+// simulated sample; "Run on log input" reuses the Day 5 parser output,
+// so pasted logs get the same three checks. All rendered values escaped.
+const detectorRulesEl = document.querySelector("#detector-rules");
+const detectorsSummary = document.querySelector("#detectors-summary");
+const detectorAlertsEl = document.querySelector("#detector-alerts");
+
+detectorRulesEl.innerHTML = DETECTOR_RULES.map(
+  (rule) => `<article class="detector-rule">
+      <h3>${escapeHtml(rule.label)}</h3>
+      <p class="detector-threshold">Fires at ≥ ${rule.threshold} ${escapeHtml(rule.unit)}</p>
+      <p>${escapeHtml(rule.description)}</p>
+    </article>`,
+).join("");
+
+function renderDetectors(events, sourceLabel) {
+  const alerts = runDetectors(events);
+  const summary = summariseDetectors(alerts);
+  detectorsSummary.textContent = alerts.length
+    ? `${sourceLabel}: ${summary.total} alert${summary.total === 1 ? "" : "s"} from ${summary.sources} source${summary.sources === 1 ? "" : "s"} (${summary.bySeverity.critical} critical · ${summary.bySeverity.high} high · ${summary.bySeverity.medium} medium).`
+    : `${sourceLabel}: no detector fired — nothing crossed a threshold.`;
+  detectorAlertsEl.innerHTML = alerts.length
+    ? alerts
+        .map(
+          (alert) => `<article class="detector-alert detector-alert-${alert.severity}">
+              <div class="detector-alert-head">
+                <h3>${escapeHtml(alert.type)}</h3>
+                <span class="severity severity-${alert.severity}">${alert.severity}</span>
+              </div>
+              <p>Source <strong>${escapeHtml(alert.source)}</strong> · ${escapeHtml(alert.evidence)}</p>
+              <p class="detector-values">Seen: ${alert.distinctValues.map((value) => escapeHtml(value)).join(", ")}</p>
+              <p class="muted">Analyst next step: ${escapeHtml(alert.recommendation)}</p>
+            </article>`,
+        )
+        .join("")
+    : `<p class="muted">All quiet on this input. Try the simulated sample to see each rule fire once.</p>`;
+}
+
+document.querySelector("#detectors-sample").addEventListener("click", () => {
+  renderDetectors(SAMPLE_DETECTOR_EVENTS, "Simulated sample");
+});
+document.querySelector("#detectors-from-logs").addEventListener("click", () => {
+  renderDetectors(parseLogs(logsInput.value).events, "Log analyser input");
+});
+
+renderDetectors(SAMPLE_DETECTOR_EVENTS, "Simulated sample");

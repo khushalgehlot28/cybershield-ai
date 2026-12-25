@@ -22,7 +22,7 @@
         </div>
       </div>
 
-      <p class="day-badge">Day 5 / 30 · built in public</p>
+      <p class="day-badge">Day 6 / 30 · built in public</p>
 
       <nav aria-label="Dashboard sections">
         <ul class="nav" id="nav"></ul>
@@ -134,6 +134,22 @@
           </div>
         </section>
 
+        <section class="panel" id="detectors" aria-labelledby="detectors-heading">
+          <div class="feed-head">
+            <div>
+              <h2 id="detectors-heading">Detectors</h2>
+              <p class="panel-note">Three defensive counting rules over events that already exist — nothing here probes or scans a real system. The default sample is simulated (documentation IPs); you can also run the same rules over whatever is in the log analyser above.</p>
+            </div>
+            <div class="feed-controls">
+              <button type="button" id="detectors-sample">Simulated sample</button>
+              <button type="button" id="detectors-from-logs">Run on log input</button>
+            </div>
+          </div>
+          <div class="detector-rules" id="detector-rules"></div>
+          <p class="logs-summary" id="detectors-summary" role="status"></p>
+          <div id="detector-alerts"></div>
+        </section>
+
         <section class="panel" id="roadmap" aria-labelledby="roadmap-heading">
           <h2 id="roadmap-heading">30-day build roadmap</h2>
           <ol class="roadmap">
@@ -141,8 +157,8 @@
             <li class="done"><strong>Day 2:</strong> SOC layout — sidebar, KPI cards, dark panels ✓</li>
             <li class="done"><strong>Day 3:</strong> simulated live threat feed (streaming events) ✓</li>
             <li class="done"><strong>Day 4:</strong> threat charts by type &amp; severity ✓</li>
-            <li class="current"><strong>Day 5:</strong> log analyser — paste logs, parse events</li>
-            <li><strong>Day 6:</strong> detectors (brute force, port scan, 404 probing)</li>
+            <li class="done"><strong>Day 5:</strong> log analyser — paste logs, parse events ✓</li>
+            <li class="current"><strong>Day 6:</strong> detectors (brute force, port scan, 404 probing)</li>
             <li><strong>Days 7–14:</strong> deploy v1, suspicious-IP risk table, password &amp; phishing-URL checkers, incidents</li>
             <li><strong>Days 15–21:</strong> risk engine, alert rules, search/export, tests, accessibility, deploy v3</li>
             <li><strong>Days 22–30:</strong> screenshots, CI, hardening, portfolio + launch, final v1.0 release</li>
