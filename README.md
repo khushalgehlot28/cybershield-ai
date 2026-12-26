@@ -5,6 +5,9 @@
 A defensive-security **mini SOC (Security Operations Centre) dashboard**, built in public
 over a 30-day GitHub streak (20 Dec 2026 – 18 Jan 2027), one meaningful commit a day.
 
+**Live demo:** https://cybershield-ai-khushalkggehlot-8720.vercel.app
+(deployed Day 7, 26 Dec 2026 — simulated data only, see the note below)
+
 > **Honest data note:** everything shown is **simulated sample data** for learning.
 > There are no real attacks, no real logs, and no real network traffic. Sample source
 > addresses use reserved documentation IP ranges (`192.0.2.0/24`, `198.51.100.0/24`,
@@ -17,6 +20,19 @@ severities, suspicious sources, risk scoring, log analysis, and incident workflo
 with the logic written fresh and explained as it grows, day by day.
 
 ## Progress
+
+### Day 7 — Deploy v1 (Vercel)
+
+- First public deployment: **https://cybershield-ai-khushalkggehlot-8720.vercel.app**
+  (Vercel project `cybershield-ai`, team `khushalkggehlot-8720`, SSO /
+  Vercel Authentication off, production target)
+- Verified live after deploying: the page loads with the real dashboard
+  content (severity mix, threat charts, simulated feed, log analyser,
+  detectors, roadmap) — not a login wall or an error page
+- The live URL is also in the page header badge and exported as
+  `LIVE_URL` from `js/data.js` (covered by `tests/layout.test.mjs`)
+- Still honest by design: the deployed demo shows simulated sample data
+  only, exactly like the local version
 
 ### Day 6 — Detectors (brute force, port scan, 404 probing)
 
@@ -111,7 +127,8 @@ with the logic written fresh and explained as it grows, day by day.
 | Days | Focus |
 | --- | --- |
 | 1–6 | Skeleton, SOC layout, simulated threat feed, charts, log analyser, detectors (brute force, port scan, 404 probing) |
-| 7–14 | Deploy v1, suspicious-IP risk table, password & phishing-URL checkers, header-scanner demo, incidents |
+| 7 | Deploy v1 to Vercel — live demo link above |
+| 8–14 | Suspicious-IP risk table, password & phishing-URL checkers, header-scanner demo, incidents, deploy v2 |
 | 15–21 | Risk engine, alert rules, search/export, tests, accessibility, performance, deploy v3 |
 | 22–30 | Screenshots, CI, security hardening, portfolio launch, final v1.0 release |
 

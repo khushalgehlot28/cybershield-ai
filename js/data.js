@@ -44,13 +44,17 @@ export const NAV_ITEMS = [
   { id: "roadmap", label: "30-day roadmap", href: "#roadmap", day: 1 },
 ];
 
-export const CURRENT_DAY = 6;
+export const CURRENT_DAY = 7;
+
+// Day 7: first public deployment (Vercel, SSO off). Simulated data only.
+export const LIVE_URL = "https://cybershield-ai-khushalkggehlot-8720.vercel.app";
 
 // Invented demo health values for the dark status panel — not real systems.
 export const demoHealth = [
   { name: "Event ingestion (simulated)", state: "Streaming", tone: "green" },
   { name: "Log analyser (Day 5)", state: "Local-only parsing", tone: "green" },
   { name: "Detector engine (Day 6)", state: "3 rules live", tone: "green" },
+  { name: "Live demo (Day 7)", state: "Deployed on Vercel", tone: "green" },
   { name: "Alert rules (planned Day 16)", state: "Not built yet", tone: "amber" },
   { name: "Sample data store", state: "Live feed capped at 14", tone: "green" },
 ];

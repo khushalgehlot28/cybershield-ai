@@ -2,6 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
   CURRENT_DAY,
+  LIVE_URL,
   NAV_ITEMS,
   demoHealth,
   kpiCards,
@@ -9,8 +10,9 @@ import {
   severityBreakdown,
 } from "../js/data.js";
 
-test("Day 6 sidebar lists SOC sections with honest future-day badges", () => {
-  assert.equal(CURRENT_DAY, 6);
+test("Day 7 sidebar lists SOC sections with honest future-day badges", () => {
+  assert.equal(CURRENT_DAY, 7);
+  assert.match(LIVE_URL, /^https:\/\/cybershield-ai-[a-z0-9-]+\.vercel\.app$/);
   const labels = NAV_ITEMS.map((item) => item.label);
   for (const expected of ["Overview", "Threat feed", "Log analyser", "Detectors", "Incidents"]) {
     assert.ok(labels.includes(expected), `missing nav item: ${expected}`);
