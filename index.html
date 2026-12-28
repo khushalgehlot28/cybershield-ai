@@ -22,7 +22,7 @@
         </div>
       </div>
 
-      <p class="day-badge">Day 8 / 30 · built in public · <a href="https://cybershield-ai-khushalkggehlot-8720.vercel.app">live demo</a></p>
+      <p class="day-badge">Day 9 / 30 · built in public · <a href="https://cybershield-ai-khushalkggehlot-8720.vercel.app">live demo</a></p>
 
       <nav aria-label="Dashboard sections">
         <ul class="nav" id="nav"></ul>
@@ -173,6 +173,40 @@
           </div>
         </section>
 
+        <section class="panel" id="password" aria-labelledby="password-heading">
+          <div class="feed-head">
+            <div>
+              <h2 id="password-heading">Password strength checker</h2>
+              <p class="panel-note"><strong>Local-only:</strong> your password is checked in this browser tab and is never sent anywhere or stored — nothing is uploaded, saved, or logged. Even so, test a password <em>like</em> yours rather than one you actually use. The score is an educational estimate, not a guarantee.</p>
+            </div>
+            <div class="feed-controls">
+              <button type="button" id="password-weak">Try a weak example</button>
+              <button type="button" id="password-strong">Try a strong example</button>
+              <button type="button" id="password-clear">Clear</button>
+            </div>
+          </div>
+          <label for="password-input">Password to check</label>
+          <div class="password-row">
+            <input id="password-input" class="password-input" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type here — it stays on this page" />
+            <button type="button" id="password-toggle" aria-pressed="false">Show</button>
+          </div>
+          <p class="logs-summary" id="password-summary" role="status"></p>
+          <div class="password-meter" role="img" id="password-meter" aria-label="Password strength meter: nothing typed yet">
+            <span id="password-meter-fill" style="width:0%"></span>
+          </div>
+          <div class="password-grid">
+            <div>
+              <h3>Checks</h3>
+              <ul class="password-checks" id="password-checks"></ul>
+            </div>
+            <div>
+              <h3>Why — and how to improve it</h3>
+              <ul class="password-tips" id="password-reasons"></ul>
+              <ul class="password-tips" id="password-tips"></ul>
+            </div>
+          </div>
+        </section>
+
         <section class="panel" id="roadmap" aria-labelledby="roadmap-heading">
           <h2 id="roadmap-heading">30-day build roadmap</h2>
           <ol class="roadmap">
@@ -183,8 +217,9 @@
             <li class="done"><strong>Day 5:</strong> log analyser — paste logs, parse events ✓</li>
             <li class="done"><strong>Day 6:</strong> detectors (brute force, port scan, 404 probing) ✓</li>
             <li class="done"><strong>Day 7:</strong> deploy v1 to Vercel — live demo, SSO off ✓</li>
-            <li class="current"><strong>Day 8:</strong> suspicious IP table + risk scoring with reasons</li>
-            <li><strong>Days 9–14:</strong> password &amp; phishing-URL checkers, header-scanner demo, incidents, deploy v2</li>
+            <li class="done"><strong>Day 8:</strong> suspicious IP table + risk scoring with reasons ✓</li>
+            <li class="current"><strong>Day 9:</strong> password strength checker — local-only, score + reasons + tips</li>
+            <li><strong>Days 10–14:</strong> phishing-URL checker, header-scanner demo, incidents, deploy v2</li>
             <li><strong>Days 15–21:</strong> risk engine, alert rules, search/export, tests, accessibility, deploy v3</li>
             <li><strong>Days 22–30:</strong> screenshots, CI, hardening, portfolio + launch, final v1.0 release</li>
           </ol>

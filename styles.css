@@ -304,3 +304,37 @@ tr.feed-new { animation: feed-in 0.6s ease-out; }
 .risk-score { font-weight: 700; font-variant-numeric: tabular-nums; }
 .risk-reasons { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.25rem; }
 #ips td { vertical-align: top; }
+
+/* ---------- Day 9: password strength checker ---------- */
+.password-row { display: flex; gap: 0.5rem; margin-top: 0.5rem; }
+.password-input {
+  flex: 1; min-width: 0; padding: 0.8rem 1rem;
+  background: var(--ink); color: var(--text);
+  border: 1px solid var(--line); border-radius: 10px;
+  font: inherit; font-size: 1rem;
+}
+.password-input:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.password-row button {
+  font: inherit; font-weight: 600; cursor: pointer;
+  padding: 0.5rem 1.1rem; border-radius: 999px;
+  background: var(--panel-2); color: var(--text); border: 1px solid var(--line);
+}
+.password-row button:hover { border-color: var(--red); }
+.password-row button:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.password-meter {
+  height: 14px; border-radius: 999px; overflow: hidden;
+  background: var(--panel-2); border: 1px solid var(--line);
+}
+.password-meter > span { display: block; height: 100%; border-radius: 999px; transition: width 0.3s ease-out; }
+.meter-very-weak, .meter-weak { background: var(--red); }
+.meter-fair { background: var(--amber); }
+.meter-strong, .meter-very-strong { background: var(--green); }
+.password-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; margin-top: 1rem; }
+.password-grid h3 { margin: 0 0 0.6rem; font-size: 1rem; }
+.password-checks, .password-tips { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.4rem; }
+.check-pass { color: var(--green); }
+.check-fail { color: var(--red); }
+.check-pass .muted, .check-fail .muted { color: var(--muted); }
+@media (prefers-reduced-motion: reduce) {
+  .password-meter > span { transition: none; }
+}

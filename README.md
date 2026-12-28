@@ -21,6 +21,28 @@ with the logic written fresh and explained as it grows, day by day.
 
 ## Progress
 
+### Day 9 — Password strength checker
+
+- **Local-only by design, stated plainly on the page:** the password is
+  checked in the browser tab and is never sent anywhere or stored —
+  nothing is uploaded, saved, or logged (the UI still advises testing
+  a password *like* yours, not one you actually use)
+- Transparent scoring, no black box: length (weighted most) and
+  character variety (lower / upper / digits / symbols / spaces) add
+  points; common passwords (including leetspeak like `p@ssw0rd`),
+  keyboard/alphabet/number runs, repeated characters or chunks, and
+  year-like numbers take them away — common passwords are capped at
+  10/100 no matter what is added around them
+- Every result shows a 0–100 score with a band (very weak → very
+  strong), a rough **entropy-style estimate in bits** (labelled an
+  educational estimate, not a guarantee), a pass/fail checklist, and
+  **plain-English reasons and tips** ("It contains the predictable run
+  qwert…", "Aim for 12+ characters…")
+- Show/hide toggle, clear button, and invented weak/strong examples
+  to try. Pure logic in `js/password.js` (`checkPassword`,
+  `characterClasses`, `estimateEntropyBits`, `strengthBand`) covered
+  by `tests/password.test.mjs`
+
 ### Day 8 — Suspicious IP table + risk scoring
 
 - Events grouped by source IP into a ranked table (riskiest first) with a
@@ -147,7 +169,8 @@ with the logic written fresh and explained as it grows, day by day.
 | 1–6 | Skeleton, SOC layout, simulated threat feed, charts, log analyser, detectors (brute force, port scan, 404 probing) |
 | 7 | Deploy v1 to Vercel — live demo link above |
 | 8 | Suspicious-IP table + risk scoring with plain-English reasons |
-| 9–14 | Password & phishing-URL checkers, header-scanner demo, incidents, deploy v2 |
+| 9 | Password strength checker — local-only, score + reasons + tips |
+| 10–14 | Phishing-URL checker, header-scanner demo, incidents, deploy v2 |
 | 15–21 | Risk engine, alert rules, search/export, tests, accessibility, performance, deploy v3 |
 | 22–30 | Screenshots, CI, security hardening, portfolio launch, final v1.0 release |
 

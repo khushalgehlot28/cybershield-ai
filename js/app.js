@@ -17,6 +17,7 @@ import {
   summariseDetectors,
 } from "./detectors.js";
 import { aggregateIps, summariseIps } from "./ips.js";
+import { checkPassword } from "./password.js";
 
 document.querySelector("#data-notice").textContent = `⚠ ${DATA_NOTICE}`;
 
@@ -349,3 +350,78 @@ document.querySelector("#ips-from-logs").addEventListener("click", () => {
 });
 
 renderIps([...SAMPLE_DETECTOR_EVENTS, ...sampleEvents], "Simulated sample");
+
+// --- Day 9: password strength checker ---
+// Local-only: the typed value is passed to checkPassword() in memory
+// and rendered back as a score. It is never sent, stored, or logged.
+// All rendered text comes from our own fixed strings (escaped anyway);
+// the password itself is never echoed into the page.
+const passwordInput = document.querySelector("#password-input");
+const passwordToggle = document.querySelector("#password-toggle");
+const passwordSummary = document.querySelector("#password-summary");
+const passwordMeter = document.querySelector("#password-meter");
+const passwordMeterFill = document.querySelector("#password-meter-fill");
+const passwordChecks = document.querySelector("#password-checks");
+const passwordReasons = document.querySelector("#password-reasons");
+const passwordTips = document.querySelector("#password-tips");
+
+function renderPassword() {
+  const result = checkPassword(passwordInput.value);
+  if (!result.length) {
+    passwordSummary.textContent = "Nothing typed yet — the check runs locally as you type.";
+    passwordMeterFill.style.width = "0%";
+    passwordMeterFill.className = "";
+    passwordMeter.setAttribute("aria-label", "Password strength meter: nothing typed yet");
+    passwordChecks.innerHTML = `<li class="muted">Checks will appear here.</li>`;
+    passwordReasons.innerHTML = "";
+    passwordTips.innerHTML = result.tips.map((tip) => `<li>${escapeHtml(tip)}</li>`).join("");
+    return;
+  }
+  passwordSummary.textContent =
+    `Score ${result.score}/100 — ${result.band} · ${result.length} characters · ` +
+    `rough entropy estimate ~${result.entropyBits} bits (educational estimate, not a guarantee).`;
+  passwordMeterFill.style.width = `${result.score}%`;
+  passwordMeterFill.className = `meter-${result.band.replaceAll(" ", "-")}`;
+  passwordMeter.setAttribute(
+    "aria-label",
+    `Password strength meter: ${result.score} out of 100, ${result.band}`,
+  );
+  passwordChecks.innerHTML = result.checks
+    .map(
+      (check) => `<li class="${check.passed ? "check-pass" : "check-fail"}">
+        <span aria-hidden="true">${check.passed ? "✓" : "✗"}</span>
+        ${escapeHtml(check.label)} <span class="muted">(${escapeHtml(check.detail)})</span>
+      </li>`,
+    )
+    .join("");
+  passwordReasons.innerHTML = result.reasons
+    .map((reason) => `<li>${escapeHtml(reason)}</li>`)
+    .join("");
+  passwordTips.innerHTML = result.tips
+    .map((tip) => `<li><strong>Tip:</strong> ${escapeHtml(tip)}</li>`)
+    .join("");
+}
+
+passwordInput.addEventListener("input", renderPassword);
+passwordToggle.addEventListener("click", () => {
+  const showing = passwordInput.type === "text";
+  passwordInput.type = showing ? "password" : "text";
+  passwordToggle.textContent = showing ? "Show" : "Hide";
+  passwordToggle.setAttribute("aria-pressed", String(!showing));
+  passwordInput.focus();
+});
+document.querySelector("#password-weak").addEventListener("click", () => {
+  passwordInput.value = "Password123";
+  renderPassword();
+});
+document.querySelector("#password-strong").addEventListener("click", () => {
+  passwordInput.value = "Correct horse battery staple 42!";
+  renderPassword();
+});
+document.querySelector("#password-clear").addEventListener("click", () => {
+  passwordInput.value = "";
+  renderPassword();
+  passwordInput.focus();
+});
+
+renderPassword();
