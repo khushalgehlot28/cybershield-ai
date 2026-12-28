@@ -21,6 +21,24 @@ with the logic written fresh and explained as it grows, day by day.
 
 ## Progress
 
+### Day 8 — Suspicious IP table + risk scoring
+
+- Events grouped by source IP into a ranked table (riskiest first) with a
+  **0–100 risk score** per source and a low / medium / high / critical band
+- Transparent scoring, no black box: failed logins, distinct ports
+  touched, distinct missing paths, suspicious signals (probe paths,
+  scanner user-agents, odd sign-ins), severity mix, volume, and open
+  investigations each add capped points — and every point is listed next
+  to the score as a **plain-English reason** ("7 failed logins (+40)")
+- Three sources to score: the combined simulated sample by default
+  (documentation IPs only; benign traffic included so the quiet case
+  scores 0), the live simulated feed (re-scored as events stream in),
+  or whatever is in the Day 5 log analyser
+- Nothing is looked up, probed, or contacted — aggregation runs locally
+  over events that already exist. Pure logic in `js/ips.js`
+  (`aggregateIps`, `riskLevel`, `summariseIps`) covered by
+  `tests/ips.test.mjs`, including score-cap and reasons-add-up cases
+
 ### Day 7 — Deploy v1 (Vercel)
 
 - First public deployment: **https://cybershield-ai-khushalkggehlot-8720.vercel.app**
@@ -128,7 +146,8 @@ with the logic written fresh and explained as it grows, day by day.
 | --- | --- |
 | 1–6 | Skeleton, SOC layout, simulated threat feed, charts, log analyser, detectors (brute force, port scan, 404 probing) |
 | 7 | Deploy v1 to Vercel — live demo link above |
-| 8–14 | Suspicious-IP risk table, password & phishing-URL checkers, header-scanner demo, incidents, deploy v2 |
+| 8 | Suspicious-IP table + risk scoring with plain-English reasons |
+| 9–14 | Password & phishing-URL checkers, header-scanner demo, incidents, deploy v2 |
 | 15–21 | Risk engine, alert rules, search/export, tests, accessibility, performance, deploy v3 |
 | 22–30 | Screenshots, CI, security hardening, portfolio launch, final v1.0 release |
 

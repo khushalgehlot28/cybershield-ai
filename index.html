@@ -22,7 +22,7 @@
         </div>
       </div>
 
-      <p class="day-badge">Day 7 / 30 · built in public · <a href="https://cybershield-ai-khushalkggehlot-8720.vercel.app">live demo</a></p>
+      <p class="day-badge">Day 8 / 30 · built in public · <a href="https://cybershield-ai-khushalkggehlot-8720.vercel.app">live demo</a></p>
 
       <nav aria-label="Dashboard sections">
         <ul class="nav" id="nav"></ul>
@@ -150,6 +150,29 @@
           <div id="detector-alerts"></div>
         </section>
 
+        <section class="panel" id="ips" aria-labelledby="ips-heading">
+          <div class="feed-head">
+            <div>
+              <h2 id="ips-heading">Suspicious IP table</h2>
+              <p class="panel-note">Events grouped by source IP with a 0–100 risk score — every point is explained in plain English, so you can see exactly why a source ranks where it does. Default view combines the simulated samples (documentation IPs only); switch to the live feed or your log-analyser input to score those instead. Nothing is looked up or contacted.</p>
+            </div>
+            <div class="feed-controls">
+              <button type="button" id="ips-sample">Simulated sample</button>
+              <button type="button" id="ips-feed">Live feed</button>
+              <button type="button" id="ips-from-logs">Log input</button>
+            </div>
+          </div>
+          <p class="logs-summary" id="ips-summary" role="status"></p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>#</th><th>Source (doc IP)</th><th>Risk score</th><th>Level</th><th>Events</th><th>Why — plain-English reasons</th></tr>
+              </thead>
+              <tbody id="ips-results"></tbody>
+            </table>
+          </div>
+        </section>
+
         <section class="panel" id="roadmap" aria-labelledby="roadmap-heading">
           <h2 id="roadmap-heading">30-day build roadmap</h2>
           <ol class="roadmap">
@@ -159,8 +182,9 @@
             <li class="done"><strong>Day 4:</strong> threat charts by type &amp; severity ✓</li>
             <li class="done"><strong>Day 5:</strong> log analyser — paste logs, parse events ✓</li>
             <li class="done"><strong>Day 6:</strong> detectors (brute force, port scan, 404 probing) ✓</li>
-            <li class="current"><strong>Day 7:</strong> deploy v1 to Vercel — live demo, SSO off</li>
-            <li><strong>Days 8–14:</strong> suspicious-IP risk table, password &amp; phishing-URL checkers, incidents, deploy v2</li>
+            <li class="done"><strong>Day 7:</strong> deploy v1 to Vercel — live demo, SSO off ✓</li>
+            <li class="current"><strong>Day 8:</strong> suspicious IP table + risk scoring with reasons</li>
+            <li><strong>Days 9–14:</strong> password &amp; phishing-URL checkers, header-scanner demo, incidents, deploy v2</li>
             <li><strong>Days 15–21:</strong> risk engine, alert rules, search/export, tests, accessibility, deploy v3</li>
             <li><strong>Days 22–30:</strong> screenshots, CI, hardening, portfolio + launch, final v1.0 release</li>
           </ol>

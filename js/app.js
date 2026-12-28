@@ -16,6 +16,7 @@ import {
   runDetectors,
   summariseDetectors,
 } from "./detectors.js";
+import { aggregateIps, summariseIps } from "./ips.js";
 
 document.querySelector("#data-notice").textContent = `⚠ ${DATA_NOTICE}`;
 
@@ -164,6 +165,7 @@ function render(newestId = null) {
   countEl.textContent = `Showing ${events.length} simulated event${events.length === 1 ? "" : "s"}.`;
 
   renderCharts();
+  if (ipsMode === "feed") renderIps(events, "Live simulated feed");
 }
 
 function tick() {
@@ -293,3 +295,57 @@ document.querySelector("#detectors-from-logs").addEventListener("click", () => {
 });
 
 renderDetectors(SAMPLE_DETECTOR_EVENTS, "Simulated sample");
+
+// --- Day 8: suspicious IP table + risk scoring ---
+// Same events, grouped by source: the simulated samples by default, the
+// live feed (re-scored as events stream in), or the log analyser input.
+// Scores come with plain-English reasons; all rendered values escaped.
+let ipsMode = "sample";
+const ipsSummary = document.querySelector("#ips-summary");
+const ipsResults = document.querySelector("#ips-results");
+
+function renderIps(sourceEvents, sourceLabel) {
+  const rows = aggregateIps(sourceEvents);
+  const summary = summariseIps(rows);
+  ipsSummary.textContent = rows.length
+    ? `${sourceLabel}: ${summary.sources} source${summary.sources === 1 ? "" : "s"} · ${summary.highOrAbove} high risk or above · riskiest ${summary.top.ip} at ${summary.top.score}/100.`
+    : `${sourceLabel}: no sources to score yet.`;
+  ipsResults.innerHTML = rows.length
+    ? rows
+        .map(
+          (row, index) => `<tr>
+            <td>${index + 1}</td>
+            <td><strong>${escapeHtml(row.ip)}</strong></td>
+            <td>
+              <span class="risk-bar" role="img" aria-label="Risk score ${row.score} out of 100">
+                <span class="bar-${row.level}" style="width:${row.score}%"></span>
+              </span>
+              <span class="risk-score">${row.score}/100</span>
+            </td>
+            <td class="severity severity-${row.level}">${row.level}</td>
+            <td>${row.total}</td>
+            <td>${row.reasons.length
+              ? `<ul class="risk-reasons">${row.reasons
+                  .map((reason) => `<li>${escapeHtml(reason.reason)} <span class="muted">(+${reason.points})</span></li>`)
+                  .join("")}</ul>`
+              : `<span class="muted">Nothing suspicious — normal-looking traffic.</span>`}</td>
+          </tr>`,
+        )
+        .join("")
+    : `<tr><td colspan="6" class="muted">No events yet — load the simulated sample or wait for the feed.</td></tr>`;
+}
+
+document.querySelector("#ips-sample").addEventListener("click", () => {
+  ipsMode = "sample";
+  renderIps([...SAMPLE_DETECTOR_EVENTS, ...sampleEvents], "Simulated sample");
+});
+document.querySelector("#ips-feed").addEventListener("click", () => {
+  ipsMode = "feed";
+  renderIps(events, "Live simulated feed");
+});
+document.querySelector("#ips-from-logs").addEventListener("click", () => {
+  ipsMode = "logs";
+  renderIps(parseLogs(logsInput.value).events, "Log analyser input");
+});
+
+renderIps([...SAMPLE_DETECTOR_EVENTS, ...sampleEvents], "Simulated sample");

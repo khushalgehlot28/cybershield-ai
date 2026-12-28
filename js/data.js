@@ -40,11 +40,12 @@ export const NAV_ITEMS = [
   { id: "charts", label: "Threat charts", href: "#charts", day: 4 },
   { id: "logs", label: "Log analyser", href: "#logs", day: 5 },
   { id: "detectors", label: "Detectors", href: "#detectors", day: 6 },
+  { id: "ips", label: "Suspicious IPs", href: "#ips", day: 8 },
   { id: "incidents", label: "Incidents", href: "#roadmap", day: 12 },
   { id: "roadmap", label: "30-day roadmap", href: "#roadmap", day: 1 },
 ];
 
-export const CURRENT_DAY = 7;
+export const CURRENT_DAY = 8;
 
 // Day 7: first public deployment (Vercel, SSO off). Simulated data only.
 export const LIVE_URL = "https://cybershield-ai-khushalkggehlot-8720.vercel.app";
@@ -56,7 +57,7 @@ export const demoHealth = [
   { name: "Detector engine (Day 6)", state: "3 rules live", tone: "green" },
   { name: "Live demo (Day 7)", state: "Deployed on Vercel", tone: "green" },
   { name: "Alert rules (planned Day 16)", state: "Not built yet", tone: "amber" },
-  { name: "Sample data store", state: "Live feed capped at 14", tone: "green" },
+  { name: "Suspicious IP table (Day 8)", state: "Risk scoring live", tone: "green" },
 ];
 
 // Percentage share per severity, highest first, safe on empty input.
