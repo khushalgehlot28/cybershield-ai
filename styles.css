@@ -338,3 +338,8 @@ tr.feed-new { animation: feed-in 0.6s ease-out; }
 @media (prefers-reduced-motion: reduce) {
   .password-meter > span { transition: none; }
 }
+
+/* ---------- Day 10: phishing URL checker (reuses Day 9 panel styles) ---------- */
+.risk-looks-okay { background: var(--green); }
+.risk-be-careful { background: var(--amber); }
+.risk-suspicious, .risk-likely-phishing, .risk-invalid { background: var(--red); }

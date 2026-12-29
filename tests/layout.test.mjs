@@ -10,8 +10,8 @@ import {
   severityBreakdown,
 } from "../js/data.js";
 
-test("Day 9 sidebar lists SOC sections with honest future-day badges", () => {
-  assert.equal(CURRENT_DAY, 9);
+test("Day 10 sidebar lists SOC sections with honest future-day badges", () => {
+  assert.equal(CURRENT_DAY, 10);
   assert.match(LIVE_URL, /^https:\/\/cybershield-ai-[a-z0-9-]+\.vercel\.app$/);
   const labels = NAV_ITEMS.map((item) => item.label);
   for (const expected of ["Overview", "Threat feed", "Log analyser", "Detectors", "Incidents"]) {
@@ -35,6 +35,9 @@ test("Day 9 sidebar lists SOC sections with honest future-day badges", () => {
   const password = NAV_ITEMS.find((item) => item.id === "password");
   assert.equal(password.day, 9);
   assert.equal(password.href, "#password");
+  const phishing = NAV_ITEMS.find((item) => item.id === "phishing");
+  assert.equal(phishing.day, 10);
+  assert.equal(phishing.href, "#phishing");
   for (const item of NAV_ITEMS) {
     assert.match(item.href, /^#/);
     assert.ok(Number.isInteger(item.day) && item.day >= 1 && item.day <= 30);

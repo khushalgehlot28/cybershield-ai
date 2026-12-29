@@ -18,6 +18,7 @@ import {
 } from "./detectors.js";
 import { aggregateIps, summariseIps } from "./ips.js";
 import { checkPassword } from "./password.js";
+import { EXAMPLE_URLS, checkUrl } from "./phishing.js";
 
 document.querySelector("#data-notice").textContent = `⚠ ${DATA_NOTICE}`;
 
@@ -425,3 +426,72 @@ document.querySelector("#password-clear").addEventListener("click", () => {
 });
 
 renderPassword();
+
+// --- Day 10: phishing URL checker ---
+// Local-only: the pasted link is handed to checkUrl() as a string and
+// read, never fetched, opened, or rendered as a clickable link. Host
+// and domain are echoed back as escaped text so the user can see the
+// real destination the checker found.
+const phishingInput = document.querySelector("#phishing-input");
+const phishingSummary = document.querySelector("#phishing-summary");
+const phishingMeter = document.querySelector("#phishing-meter");
+const phishingMeterFill = document.querySelector("#phishing-meter-fill");
+const phishingSignals = document.querySelector("#phishing-signals");
+const phishingReasons = document.querySelector("#phishing-reasons");
+const phishingTips = document.querySelector("#phishing-tips");
+
+function renderPhishing() {
+  const result = checkUrl(phishingInput.value);
+  if (result.empty) {
+    phishingSummary.textContent = "Nothing pasted yet — the check runs locally as you type, and the link is never opened.";
+    phishingMeterFill.style.width = "0%";
+    phishingMeterFill.className = "";
+    phishingMeter.setAttribute("aria-label", "Phishing risk meter: nothing pasted yet");
+    phishingSignals.innerHTML = `<li class="muted">Signals will appear here.</li>`;
+    phishingReasons.innerHTML = "";
+    phishingTips.innerHTML = result.tips.map((tip) => `<li>${escapeHtml(tip)}</li>`).join("");
+    return;
+  }
+  phishingSummary.textContent = result.valid
+    ? `Risk score ${result.score}/100 — ${result.band} · real host: ${result.host} · registrable domain: ${result.domain} (approximation). A low score is not proof of safety.`
+    : "That does not parse as a valid URL — treat it as untrustworthy and do not try to open it.";
+  phishingMeterFill.style.width = `${result.score}%`;
+  phishingMeterFill.className = `risk-${result.band.replaceAll(" ", "-")}`;
+  phishingMeter.setAttribute(
+    "aria-label",
+    `Phishing risk meter: ${result.score} out of 100, ${result.band}`,
+  );
+  phishingSignals.innerHTML = result.signals.length
+    ? result.signals
+        .map(
+          (signal) => `<li class="check-fail">
+            <span aria-hidden="true">⚠</span>
+            ${escapeHtml(signal.label)} <span class="muted">(+${signal.points})</span>
+          </li>`,
+        )
+        .join("")
+    : `<li class="check-pass"><span aria-hidden="true">✓</span> No known phishing signals spotted <span class="muted">(shape only — sender still matters)</span></li>`;
+  phishingReasons.innerHTML = result.reasons
+    .map((reason) => `<li>${escapeHtml(reason)}</li>`)
+    .join("");
+  phishingTips.innerHTML = result.tips
+    .map((tip) => `<li><strong>What to do:</strong> ${escapeHtml(tip)}</li>`)
+    .join("");
+}
+
+phishingInput.addEventListener("input", renderPhishing);
+document.querySelector("#phishing-safe").addEventListener("click", () => {
+  phishingInput.value = EXAMPLE_URLS.safe;
+  renderPhishing();
+});
+document.querySelector("#phishing-bad").addEventListener("click", () => {
+  phishingInput.value = EXAMPLE_URLS.phishing;
+  renderPhishing();
+});
+document.querySelector("#phishing-clear").addEventListener("click", () => {
+  phishingInput.value = "";
+  renderPhishing();
+  phishingInput.focus();
+});
+
+renderPhishing();
