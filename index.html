@@ -22,7 +22,7 @@
         </div>
       </div>
 
-      <p class="day-badge">Day 10 / 30 · built in public · <a href="https://cybershield-ai-khushalkggehlot-8720.vercel.app">live demo</a></p>
+      <p class="day-badge">Day 11 / 30 · built in public · <a href="https://cybershield-ai-khushalkggehlot-8720.vercel.app">live demo</a></p>
 
       <nav aria-label="Dashboard sections">
         <ul class="nav" id="nav"></ul>
@@ -240,6 +240,37 @@
           </div>
         </section>
 
+        <section class="panel" id="headers" aria-labelledby="headers-heading">
+          <div class="feed-head">
+            <div>
+              <h2 id="headers-heading">Security-header scanner demo</h2>
+              <p class="panel-note"><strong>Honest limits:</strong> this demo <em>never</em> scans, fetches, probes, or contacts any real site — a browser cannot read another site's response headers anyway. It only grades header text you paste below, or the invented sample targets. Nothing pasted here is sent or stored; do not paste real session cookies.</p>
+            </div>
+            <div class="feed-controls">
+              <button type="button" id="headers-good">Well-configured sample</button>
+              <button type="button" id="headers-poor">Poorly-configured sample</button>
+              <button type="button" id="headers-clear">Clear</button>
+            </div>
+          </div>
+          <label for="headers-input">Response headers to grade (one “name: value” per line)</label>
+          <textarea id="headers-input" class="logs-input" rows="9" spellcheck="false" placeholder="Paste response headers here — they stay on this page"></textarea>
+          <p class="logs-summary" id="headers-summary" role="status"></p>
+          <div class="password-meter" role="img" id="headers-meter" aria-label="Header grade meter: nothing pasted yet">
+            <span id="headers-meter-fill" style="width:0%"></span>
+          </div>
+          <div class="password-grid">
+            <div>
+              <h3>Checks</h3>
+              <ul class="password-checks" id="headers-checks"></ul>
+            </div>
+            <div>
+              <h3>Why — and the fix</h3>
+              <ul class="password-tips" id="headers-findings"></ul>
+              <ul class="password-tips" id="headers-tips"></ul>
+            </div>
+          </div>
+        </section>
+
         <section class="panel" id="roadmap" aria-labelledby="roadmap-heading">
           <h2 id="roadmap-heading">30-day build roadmap</h2>
           <ol class="roadmap">
@@ -252,8 +283,9 @@
             <li class="done"><strong>Day 7:</strong> deploy v1 to Vercel — live demo, SSO off ✓</li>
             <li class="done"><strong>Day 8:</strong> suspicious IP table + risk scoring with reasons ✓</li>
             <li class="done"><strong>Day 9:</strong> password strength checker — local-only, score + reasons + tips ✓</li>
-            <li class="current"><strong>Day 10:</strong> phishing URL checker — local-only, risk score + reasons, URL never opened</li>
-            <li><strong>Days 11–14:</strong> header-scanner demo, incidents, deploy v2</li>
+            <li class="done"><strong>Day 10:</strong> phishing URL checker — local-only, risk score + reasons, URL never opened ✓</li>
+            <li class="current"><strong>Day 11:</strong> header-scanner demo — sample/pasted headers only, never scans a real site</li>
+            <li><strong>Days 12–14:</strong> incidents, deploy v2</li>
             <li><strong>Days 15–21:</strong> risk engine, alert rules, search/export, tests, accessibility, deploy v3</li>
             <li><strong>Days 22–30:</strong> screenshots, CI, hardening, portfolio + launch, final v1.0 release</li>
           </ol>

@@ -21,6 +21,27 @@ with the logic written fresh and explained as it grows, day by day.
 
 ## Progress
 
+### Day 11 — Security-header scanner demo (honest limits)
+
+- **Never scans a real site, stated plainly on the page:** no fetching,
+  probing, or contacting any target — a browser cannot read another
+  site's response headers anyway. The demo grades header *text* you
+  paste, or two invented sample targets (well-configured vs
+  poorly-configured, reserved `.example` names), entirely locally
+- Eight weighted checks adding to 100: HTTPS + HSTS (including
+  max-age quality), Content-Security-Policy (downgraded for
+  `'unsafe-inline'` / `'unsafe-eval'` / wildcards), `nosniff`
+  content-type protection, clickjacking (X-Frame-Options or CSP
+  `frame-ancestors`), Referrer-Policy, Permissions-Policy, cookie
+  flags (Secure / HttpOnly / SameSite on every `Set-Cookie`), and
+  information-leaking banners (`Server`, `X-Powered-By` versions)
+- Every finding shows pass / warn / fail with its points, a
+  **plain-English explanation, and a copy-ready fix header line** —
+  plus honest notes (headers are seatbelts, not the whole car; roll
+  CSP/HSTS out report-only / short max-age first)
+- Pure logic in `js/headers.js` (`parseHeaders`, `checkHeaders`,
+  `gradeBand`, `SAMPLE_TARGETS`) covered by `tests/headers.test.mjs`
+
 ### Day 10 — Phishing URL checker with reasons
 
 - **Local-only by design, stated plainly on the page:** the pasted link is
@@ -193,7 +214,8 @@ with the logic written fresh and explained as it grows, day by day.
 | 8 | Suspicious-IP table + risk scoring with plain-English reasons |
 | 9 | Password strength checker — local-only, score + reasons + tips |
 | 10 | Phishing-URL checker — local-only, risk score + reasons, URL never opened |
-| 11–14 | Header-scanner demo, incidents, deploy v2 |
+| 11 | Header-scanner demo — sample/pasted headers only, never scans a real site |
+| 12–14 | Incidents, deploy v2 |
 | 15–21 | Risk engine, alert rules, search/export, tests, accessibility, performance, deploy v3 |
 | 22–30 | Screenshots, CI, security hardening, portfolio launch, final v1.0 release |
 

@@ -19,6 +19,7 @@ import {
 import { aggregateIps, summariseIps } from "./ips.js";
 import { checkPassword } from "./password.js";
 import { EXAMPLE_URLS, checkUrl } from "./phishing.js";
+import { SAMPLE_TARGETS, checkHeaders } from "./headers.js";
 
 document.querySelector("#data-notice").textContent = `⚠ ${DATA_NOTICE}`;
 
@@ -495,3 +496,76 @@ document.querySelector("#phishing-clear").addEventListener("click", () => {
 });
 
 renderPhishing();
+
+// --- Day 11: security-header scanner demo ---
+// Honest limits: this never scans/fetches/probes any real site. It
+// grades pasted header text (scheme unknown) or invented samples
+// (scheme known). Pasted text is escaped before rendering.
+const headersInput = document.querySelector("#headers-input");
+const headersSummary = document.querySelector("#headers-summary");
+const headersMeter = document.querySelector("#headers-meter");
+const headersMeterFill = document.querySelector("#headers-meter-fill");
+const headersChecks = document.querySelector("#headers-checks");
+const headersFindings = document.querySelector("#headers-findings");
+const headersTips = document.querySelector("#headers-tips");
+let headersScheme = "unknown";
+let headersSource = "Pasted headers";
+
+function renderHeaders() {
+  const result = checkHeaders(headersInput.value, { scheme: headersScheme });
+  if (result.empty) {
+    headersSummary.textContent = "Nothing pasted yet — load an invented sample or paste response headers. No site is ever contacted.";
+    headersMeterFill.style.width = "0%";
+    headersMeterFill.className = "";
+    headersMeter.setAttribute("aria-label", "Header grade meter: nothing pasted yet");
+    headersChecks.innerHTML = `<li class="muted">Checks will appear here.</li>`;
+    headersFindings.innerHTML = "";
+    headersTips.innerHTML = result.tips.map((tip) => `<li>${escapeHtml(tip)}</li>`).join("");
+    return;
+  }
+  headersSummary.textContent =
+    `${headersSource} · grade ${result.score}/100 — ${result.band} · ` +
+    `${result.count} header(s) read${result.ignored ? `, ${result.ignored} line(s) ignored` : ""}. ` +
+    "Teaching demo over this text only — no real site was scanned.";
+  headersMeterFill.style.width = `${result.score}%`;
+  headersMeterFill.className = result.score >= 60 ? "meter-strong" : result.score >= 35 ? "meter-fair" : "meter-weak";
+  headersMeter.setAttribute("aria-label", `Header grade meter: ${result.score} out of 100, ${result.band}`);
+  const icon = { pass: "✓", warn: "⚠", fail: "✗" };
+  headersChecks.innerHTML = result.findings
+    .map((f) => `<li class="${f.status === "pass" ? "check-pass" : f.status === "fail" ? "check-fail" : "check-warn"}">
+        <span aria-hidden="true">${icon[f.status]}</span>
+        ${escapeHtml(f.label)} <span class="muted">(${f.points}/${f.max})</span>
+      </li>`)
+    .join("");
+  headersFindings.innerHTML = result.findings
+    .map((f) => `<li><strong>${escapeHtml(f.label)}:</strong> ${escapeHtml(f.detail)}${
+      f.fix ? `<br /><code class="header-fix">${escapeHtml(f.fix)}</code>` : ""
+    }</li>`)
+    .join("");
+  headersTips.innerHTML = result.tips
+    .map((tip) => `<li><strong>Note:</strong> ${escapeHtml(tip)}</li>`)
+    .join("");
+}
+
+headersInput.addEventListener("input", () => {
+  headersScheme = "unknown";
+  headersSource = "Pasted headers";
+  renderHeaders();
+});
+for (const key of ["good", "poor"]) {
+  document.querySelector(`#headers-${key}`).addEventListener("click", () => {
+    headersInput.value = SAMPLE_TARGETS[key].headers;
+    headersScheme = SAMPLE_TARGETS[key].scheme;
+    headersSource = SAMPLE_TARGETS[key].label;
+    renderHeaders();
+  });
+}
+document.querySelector("#headers-clear").addEventListener("click", () => {
+  headersInput.value = "";
+  headersScheme = "unknown";
+  headersSource = "Pasted headers";
+  renderHeaders();
+  headersInput.focus();
+});
+
+renderHeaders();

@@ -343,3 +343,13 @@ tr.feed-new { animation: feed-in 0.6s ease-out; }
 .risk-looks-okay { background: var(--green); }
 .risk-be-careful { background: var(--amber); }
 .risk-suspicious, .risk-likely-phishing, .risk-invalid { background: var(--red); }
+
+/* ---------- Day 11: header scanner demo ---------- */
+.check-warn { color: var(--amber); }
+.check-warn .muted { color: var(--muted); }
+.header-fix {
+  display: inline-block; margin-top: 0.25rem; padding: 0.3rem 0.55rem;
+  background: var(--ink); border: 1px solid var(--line); border-radius: 8px;
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 0.8rem; word-break: break-word;
+}
