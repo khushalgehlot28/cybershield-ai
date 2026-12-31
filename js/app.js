@@ -20,6 +20,18 @@ import { aggregateIps, summariseIps } from "./ips.js";
 import { checkPassword } from "./password.js";
 import { EXAMPLE_URLS, checkUrl } from "./phishing.js";
 import { SAMPLE_TARGETS, checkHeaders } from "./headers.js";
+import {
+  INCIDENT_STATUSES,
+  SAMPLE_INCIDENTS,
+  analystNextStep,
+  filterIncidents,
+  incidentsFromAlerts,
+  isOverdue,
+  nextStatuses,
+  sortIncidents,
+  summariseIncidents,
+  transitionIncident,
+} from "./incidents.js";
 
 document.querySelector("#data-notice").textContent = `⚠ ${DATA_NOTICE}`;
 
@@ -569,3 +581,83 @@ document.querySelector("#headers-clear").addEventListener("click", () => {
 });
 
 renderHeaders();
+
+
+// --- Day 12: incident list + severity workflow ---
+// Simulated incidents only, held in memory in this tab: moving one
+// through new -> investigating -> contained -> resolved -> closed
+// changes nothing outside this page. All rendered values escaped.
+let incidents = SAMPLE_INCIDENTS.map((incident) => ({ ...incident }));
+const incidentsSummary = document.querySelector("#incidents-summary");
+const incidentsList = document.querySelector("#incidents-list");
+const incidentsSeverity = document.querySelector("#incidents-severity");
+const incidentsStatus = document.querySelector("#incidents-status");
+const incidentsSort = document.querySelector("#incidents-sort");
+const incidentsQuery = document.querySelector("#incidents-query");
+const statusLabel = Object.fromEntries(
+  INCIDENT_STATUSES.map((status) => [status.id, status.label]),
+);
+
+function renderIncidents() {
+  const summary = summariseIncidents(incidents);
+  const visible = sortIncidents(
+    filterIncidents(incidents, {
+      severity: incidentsSeverity.value,
+      status: incidentsStatus.value,
+      query: incidentsQuery.value,
+    }),
+    incidentsSort.value,
+  );
+  incidentsSummary.textContent =
+    `${summary.total} simulated incidents · ${summary.open} open · ` +
+    `${summary.bySeverity.critical} critical · ${summary.bySeverity.high} high · ` +
+    `${summary.overdue} past demo response target · showing ${visible.length}.`;
+  incidentsList.innerHTML = visible.length
+    ? visible
+        .map((incident) => {
+          const moves = nextStatuses(incident.status)
+            .map(
+              (next) =>
+                `<button type="button" data-incident="${escapeHtml(incident.id)}" data-next="${next}">Move to ${statusLabel[next]}</button>`,
+            )
+            .join("");
+          return `<article class="detector-alert detector-alert-${incident.severity}">
+              <div class="detector-alert-head">
+                <h3>${escapeHtml(incident.id)} · ${escapeHtml(incident.title)}</h3>
+                <span class="severity severity-${incident.severity}">${incident.severity}</span>
+              </div>
+              <p>Status <strong>${statusLabel[incident.status]}</strong> · source ${escapeHtml(incident.source)} · opened ${escapeHtml(incident.opened)} · age ${incident.ageMinutes} min${isOverdue(incident) ? ' · <strong>past demo response target</strong>' : ""}</p>
+              <p class="detector-values">Evidence: ${escapeHtml(incident.evidence)}</p>
+              <p class="muted">Analyst next step: ${escapeHtml(analystNextStep(incident))}</p>
+              <div class="feed-controls">${moves}</div>
+            </article>`;
+        })
+        .join("")
+    : `<p class="muted">No simulated incidents match those filters.</p>`;
+}
+
+incidentsList.addEventListener("click", (event) => {
+  const button = event.target.closest("button[data-incident]");
+  if (!button) return;
+  incidents = incidents.map((incident) =>
+    incident.id === button.dataset.incident
+      ? (transitionIncident(incident, button.dataset.next) ?? incident)
+      : incident,
+  );
+  renderIncidents();
+});
+for (const control of [incidentsSeverity, incidentsStatus, incidentsSort]) {
+  control.addEventListener("change", renderIncidents);
+}
+incidentsQuery.addEventListener("input", renderIncidents);
+document.querySelector("#incidents-reset").addEventListener("click", () => {
+  incidents = SAMPLE_INCIDENTS.map((incident) => ({ ...incident }));
+  renderIncidents();
+});
+document.querySelector("#incidents-from-detectors").addEventListener("click", () => {
+  const fresh = incidentsFromAlerts(runDetectors(SAMPLE_DETECTOR_EVENTS), 2100 + incidents.length);
+  incidents = [...fresh, ...incidents];
+  renderIncidents();
+});
+
+renderIncidents();

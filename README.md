@@ -21,6 +21,30 @@ with the logic written fresh and explained as it grows, day by day.
 
 ## Progress
 
+### Day 12 — Incident list + severity workflow
+
+- **Simulated incidents only, stated plainly on the page:** invented
+  titles and documentation IPs, no real tickets, people, or systems.
+  Workflow changes live only in the browser tab — nothing is saved,
+  sent, blocked, or changed anywhere real
+- Eight sample incidents covering every severity and every honest SOC
+  stage (**new → investigating → contained → resolved → closed**),
+  each with evidence and one clear **analyst next step**; urgent new
+  work is flagged "triage first"
+- Workflow rules in pure logic: forward one stage at a time,
+  contained/resolved/closed can reopen to investigating on new
+  evidence, and **new → closed is refused** — the shortcut a real
+  workflow exists to prevent
+- Filter by severity / status / search text, sort by priority (open
+  critical work first, closed last), age, or workflow stage; counts
+  by status and severity plus **overdue flags** against labelled demo
+  response targets (critical 60 min, high 4 h, …)
+- "Add detector alerts" turns Day 6 detector alerts into fresh
+  incidents, so the workflow starts where detection ends. Pure logic
+  in `js/incidents.js` (`SAMPLE_INCIDENTS`, `incidentsFromAlerts`,
+  `transitionIncident`, `filterIncidents`, `sortIncidents`,
+  `summariseIncidents`) covered by `tests/incidents.test.mjs`
+
 ### Day 11 — Security-header scanner demo (honest limits)
 
 - **Never scans a real site, stated plainly on the page:** no fetching,
@@ -215,7 +239,8 @@ with the logic written fresh and explained as it grows, day by day.
 | 9 | Password strength checker — local-only, score + reasons + tips |
 | 10 | Phishing-URL checker — local-only, risk score + reasons, URL never opened |
 | 11 | Header-scanner demo — sample/pasted headers only, never scans a real site |
-| 12–14 | Incidents, deploy v2 |
+| 12 | Incident list + severity workflow — simulated incidents, filter/sort, analyst next step |
+| 13–14 | Incident detail timeline, deploy v2 |
 | 15–21 | Risk engine, alert rules, search/export, tests, accessibility, performance, deploy v3 |
 | 22–30 | Screenshots, CI, security hardening, portfolio launch, final v1.0 release |
 

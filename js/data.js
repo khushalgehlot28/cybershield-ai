@@ -44,11 +44,11 @@ export const NAV_ITEMS = [
   { id: "password", label: "Password checker", href: "#password", day: 9 },
   { id: "phishing", label: "Phishing URL checker", href: "#phishing", day: 10 },
   { id: "headers", label: "Header scanner demo", href: "#headers", day: 11 },
-  { id: "incidents", label: "Incidents", href: "#roadmap", day: 12 },
+  { id: "incidents", label: "Incidents", href: "#incidents", day: 12 },
   { id: "roadmap", label: "30-day roadmap", href: "#roadmap", day: 1 },
 ];
 
-export const CURRENT_DAY = 11;
+export const CURRENT_DAY = 12;
 
 // Day 7: first public deployment (Vercel, SSO off). Simulated data only.
 export const LIVE_URL = "https://cybershield-ai-khushalkggehlot-8720.vercel.app";
@@ -64,6 +64,7 @@ export const demoHealth = [
   { name: "Password checker (Day 9)", state: "Local-only, nothing stored", tone: "green" },
   { name: "Phishing URL checker (Day 10)", state: "Local-only, URL never opened", tone: "green" },
   { name: "Header scanner demo (Day 11)", state: "Sample/pasted headers only, no site scanned", tone: "green" },
+  { name: "Incident workflow (Day 12)", state: "Simulated incidents, in-memory only", tone: "green" },
 ];
 
 // Percentage share per severity, highest first, safe on empty input.

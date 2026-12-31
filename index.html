@@ -22,7 +22,7 @@
         </div>
       </div>
 
-      <p class="day-badge">Day 11 / 30 · built in public · <a href="https://cybershield-ai-khushalkggehlot-8720.vercel.app">live demo</a></p>
+      <p class="day-badge">Day 12 / 30 · built in public · <a href="https://cybershield-ai-khushalkggehlot-8720.vercel.app">live demo</a></p>
 
       <nav aria-label="Dashboard sections">
         <ul class="nav" id="nav"></ul>
@@ -271,6 +271,53 @@
           </div>
         </section>
 
+        <section class="panel" id="incidents" aria-labelledby="incidents-heading">
+          <div class="feed-head">
+            <div>
+              <h2 id="incidents-heading">Incident list + severity workflow</h2>
+              <p class="panel-note"><strong>Simulated incidents only</strong> (invented titles, documentation IPs) — no real tickets, people, or systems. Move an incident through the honest SOC stages <em>new → investigating → contained → resolved → closed</em>; changes live only in this browser tab and are never saved or sent. Response targets are demo values.</p>
+            </div>
+            <div class="feed-controls">
+              <button type="button" id="incidents-reset">Reset sample</button>
+              <button type="button" id="incidents-from-detectors">Add detector alerts</button>
+            </div>
+          </div>
+          <div class="incident-filters">
+            <label>Severity
+              <select id="incidents-severity">
+                <option value="all">All severities</option>
+                <option value="critical">Critical</option>
+                <option value="high">High</option>
+                <option value="medium">Medium</option>
+                <option value="low">Low</option>
+              </select>
+            </label>
+            <label>Status
+              <select id="incidents-status">
+                <option value="all">All statuses</option>
+                <option value="new">New</option>
+                <option value="investigating">Investigating</option>
+                <option value="contained">Contained</option>
+                <option value="resolved">Resolved</option>
+                <option value="closed">Closed</option>
+              </select>
+            </label>
+            <label>Sort
+              <select id="incidents-sort">
+                <option value="priority">Priority (work order)</option>
+                <option value="oldest">Oldest first</option>
+                <option value="newest">Newest first</option>
+                <option value="status">By workflow stage</option>
+              </select>
+            </label>
+            <label>Search
+              <input id="incidents-query" type="search" placeholder="INC id, title, or source" />
+            </label>
+          </div>
+          <p class="logs-summary" id="incidents-summary" role="status"></p>
+          <div id="incidents-list"></div>
+        </section>
+
         <section class="panel" id="roadmap" aria-labelledby="roadmap-heading">
           <h2 id="roadmap-heading">30-day build roadmap</h2>
           <ol class="roadmap">
@@ -284,8 +331,9 @@
             <li class="done"><strong>Day 8:</strong> suspicious IP table + risk scoring with reasons ✓</li>
             <li class="done"><strong>Day 9:</strong> password strength checker — local-only, score + reasons + tips ✓</li>
             <li class="done"><strong>Day 10:</strong> phishing URL checker — local-only, risk score + reasons, URL never opened ✓</li>
-            <li class="current"><strong>Day 11:</strong> header-scanner demo — sample/pasted headers only, never scans a real site</li>
-            <li><strong>Days 12–14:</strong> incidents, deploy v2</li>
+            <li class="done"><strong>Day 11:</strong> header-scanner demo — sample/pasted headers only, never scans a real site ✓</li>
+            <li class="current"><strong>Day 12:</strong> incident list + severity workflow — simulated incidents, filter/sort, analyst next step</li>
+            <li><strong>Days 13–14:</strong> incident detail timeline, deploy v2</li>
             <li><strong>Days 15–21:</strong> risk engine, alert rules, search/export, tests, accessibility, deploy v3</li>
             <li><strong>Days 22–30:</strong> screenshots, CI, hardening, portfolio + launch, final v1.0 release</li>
           </ol>
